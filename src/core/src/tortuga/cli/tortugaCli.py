@@ -47,7 +47,7 @@ class TortugaCli(object):
 
     def __init__(self, validArgCount=0):
         self._logger = logging.getLogger(
-            'tortuga.cli.%s' % (self.__class__.__name__))
+            'tortuga.cli.{}'.format(self.__class__.__name__))
         self._logger.addHandler(logging.NullHandler())
 
         self._parser = OptionParser(add_help_option=False)
@@ -160,31 +160,30 @@ class TortugaCli(object):
 
             sys.exit(0)
 
+        #
         # Log level.
+        #
         consoleLogLevel = optDict.get('consoleLogLevel', None)
         if consoleLogLevel:
-            # logManager.setConsoleLogLevel(consoleLogLevel)
+            core_logger = logging.getLogger('tortuga')
+            core_logger.setLevel(logging.DEBUG)
 
-            logger = logging.getLogger('tortuga')
+            kit_logger = logging.getLogger('tortuga_kits')
+            kit_logger.setLevel(logging.DEBUG)
 
-            logger.setLevel(logging.DEBUG)
+            console_handler = logging.StreamHandler()
+            console_handler.setLevel(logging.DEBUG)
 
-            # create console handler and set level to debug
-            ch = logging.StreamHandler()
-            ch.setLevel(logging.DEBUG)
-
-            # create formatter
             formatter = logging.Formatter(
                 '%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+            console_handler.setFormatter(formatter)
 
-            # add formatter to ch
-            ch.setFormatter(formatter)
+            core_logger.addHandler(console_handler)
+            kit_logger.addHandler(console_handler)
 
-            # add ch to logger
-            logger.addHandler(ch)
-
+        #
         # Promote options to attributes
-
+        #
         self._username = self._options.username
         self._password = self._options.password
 
@@ -238,12 +237,12 @@ class TortugaCli(object):
         try:
             self.runCommand()
         except TortugaException as ex:
-            print('%s' % (ex.getErrorMessage()))
+            print(str(ex.getErrorMessage()))
             raise SystemExit(ex.getErrorCode())
         except SystemExit as ex:
             raise
         except Exception as ex:
-            print('%s' % (ex))
+            print(str(ex))
             raise SystemExit(-1)
 
     def getParam(self, xtype, options, oname, config, section, cname,
