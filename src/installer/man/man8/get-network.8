@@ -1,0 +1,54 @@
+.\" Copyright (c) 2011-2015 Univa
+.\" Copyright (c) 2010 Univa UD
+
+.TH "get-network" "8" "6.2" "Univa" "Tortuga"
+.SH "NAME"
+.LP
+get-network - Get the details of a specific network.
+.SH "SYNTAX"
+.LP
+\fBget-network --network=\fINETWORK\fB
+.SH "DESCRIPTION"
+.LP
+The get-network tool gets the details of a specific network.  The nework is specified by the key network-address/netmask
+.LP
+.SH "OPTIONS"
+.LP
+.TP
+\fB--network=\fINETWORK
+Network identifier - network-address/netmask
+.LP
+.SH "Common Tortuga Options"
+.LP
+.TP
+\fB-h, --help
+show this help message and exit.
+.TP
+\fB-?
+show this help message and exit.
+.TP
+\fB-v
+print version and exit.
+.TP
+\fB-d \fPCONSOLELOGLEVEL\fB, --debug=\fPCONSOLELOGLEVEL
+set debug level; valid values are: critical, error, warning, info, debug
+.TP
+\fB--username=\fPUSERNAME
+Credential to use when not running as root on the Installer.
+.TP
+\fB--password=\fPPASSWORD
+Credential to use when not running as root on the Installer.
+.SH "EXAMPLES"
+Display network 192.168.0.0/24:
+
+   \fBget-network --network=192.168.0.0/255.255.255.0\fR
+.LP
+.SH "AUTHORS"
+.LP
+Univa Support <support@univa.com>
+.SH "SEE ALSO"
+.LP
+add-network(8)
+delete-network(8)
+get-network-list(8)
+update-network(8)

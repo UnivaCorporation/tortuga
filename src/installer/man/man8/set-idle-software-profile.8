@@ -1,0 +1,52 @@
+.\" Copyright (c) 2011-2015 Univa
+.\" Copyright (c) 2010 Univa UD
+
+.TH "set-idle-software-profile" "8" "6.2" "Univa" "Tortuga"
+.SH "NAME"
+.LP
+set-idle-software-profile - Set the idle software profile for a given hardware profile.
+.SH "SYNTAX"
+.LP
+\fBset-idle-software-profile --software-profile=\fISOFTWAREPROFILENAME\fB --hardware-profile=\fIHARDWAREPROFILENAME\fB
+.SH "DESCRIPTION"
+.LP
+The set-idle-software-profile tool sets the idle software profile for the given hardware profile.
+.LP
+.SH "OPTIONS"
+.LP
+.TP
+\fB--software-profile=\fISOFTWAREPROFILENAME
+software profile name
+.TP
+\fB--hardware-profile=\fIHARDWAREPROFILENAME
+hardware profile name
+.LP
+.SH "Common Tortuga Options"
+.LP
+.TP
+\fB-h, --help
+show this help message and exit.
+.TP
+\fB-?
+show this help message and exit.
+.TP
+\fB-v
+print version and exit.
+.TP
+\fB-d \fPCONSOLELOGLEVEL\fB, --debug=\fPCONSOLELOGLEVEL
+set debug level; valid values are: critical, error, warning, info, debug
+.TP
+\fB--username=\fPUSERNAME
+Credential to use when not running as root on the Installer.
+.TP
+\fB--password=\fPPASSWORD
+Credential to use when not running as root on the Installer.
+.\".SH "EXAMPLES"
+.\".LP
+.SH "AUTHORS"
+.LP
+Univa Support <support@univa.com>
+.SH "SEE ALSO"
+.LP
+get-software-profile(8)
+clear-idle-software-profile(8)

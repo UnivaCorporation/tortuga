@@ -1,0 +1,55 @@
+.\" Copyright (c) 2011-2015 Univa
+.\" Copyright (c) 2010 Univa UD
+
+.SH "NAME"
+.LP
+copy-hardware-profile - Copy an existing hardware profile
+.SH "SYNTAX"
+.LP
+\fBcopy-hardware-profile --src=\fIHARDWAREPROFILENAME\fB --dst=\fIHARDWAREPROFILENAME\fB
+.SH "DESCRIPTION"
+.LP
+The copy-hardware-profile tool creates a unique copy of an existing hardware profile.
+.LP
+.SH "OPTIONS"
+.LP
+.TP
+\fB--src=\fIHARDWAREPROFILENAME
+Name of hardware profile to be copied
+.TP
+\fB--dst=\fIHARDWAREPROFILENAME
+Name of destination hardware profile
+.LP
+.SH "Common Tortuga Options"
+.LP
+.TP
+\fB-h, --help
+show this help message and exit.
+.TP
+\fB-?
+show this help message and exit.
+.TP
+\fB-v
+print version and exit.
+.TP
+\fB-d \fPCONSOLELOGLEVEL\fB, --debug=\fPCONSOLELOGLEVEL
+set debug level; valid values are: critical, error, warning, info, debug
+.TP
+\fB--username=\fPUSERNAME
+Credential to use when not running as root on the Installer.
+.TP
+\fB--password=\fPPASSWORD
+Credential to use when not running as root on the Installer.
+.SH "EXAMPLES"
+.LP
+\fBCopy hardware profile "LocalIron" to "NewLocalIron":
+.LP
+\fRcopy-hardware-profile --src LocalIron --dst NewLocalIron
+.SH "AUTHORS"
+.LP
+Univa Support <support@univa.com>
+.SH "SEE ALSO"
+.LP
+update-hardware-profile(8)
+create-hardware-profile(8)
+get-hardware-profile-list(8)

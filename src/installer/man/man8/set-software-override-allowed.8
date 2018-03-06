@@ -1,0 +1,42 @@
+.\" Copyright (c) 2011-2015 Univa
+.\" Copyright (c) 2010 Univa UD
+
+.TH "set-software-override-allowed" "8" "6.2" "Univa" "Tortuga"
+.SH "NAME"
+.LP
+set-software-override-allowed - Set the software override allowed attribute on a given hardware profile
+.SH "SYNTAX"
+.LP
+\fBset-software-override-allowed \fBHARDWAREPROFILENAME \fB [true|false]
+.SH "DESCRIPTION"
+.LP
+The set-software-override-allowed tool sets the software ovveride allowed attribute on a given hardware profile.  When this attribute is set the Tortuga tools use the values, if set, in the software profile of a given node for initrd, kernel, and kernel parameters.  If the attribute is false the values will always come from the hardware profile.
+.LP
+.SH "Common Tortuga Options"
+.LP
+.TP
+\fB-h, --help
+show this help message and exit.
+.TP
+\fB-?
+show this help message and exit.
+.TP
+\fB-v
+print version and exit.
+.TP
+\fB-d \fPCONSOLELOGLEVEL\fB, --debug=\fPCONSOLELOGLEVEL
+set debug level; valid values are: critical, error, warning, info, debug
+.TP
+\fB--username=\fPUSERNAME
+Credential to use when not running as root on the Installer.
+.TP
+\fB--password=\fPPASSWORD
+Credential to use when not running as root on the Installer.
+.\".SH "EXAMPLES"
+.\".LP
+.SH "AUTHORS"
+.LP
+Univa Support <support@univa.com>
+.SH "SEE ALSO"
+.LP
+get-software-profile(8)

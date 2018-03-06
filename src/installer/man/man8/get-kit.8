@@ -1,0 +1,68 @@
+.\" Copyright (c) 2011-2015 Univa
+.\" Copyright (c) 2010 Univa UD
+
+.TH "get-kit" "8" "6.2" "Univa" "Tortuga"
+.SH "NAME"
+.LP
+get-kit - Get details of a specific kit.
+.SH "SYNTAX"
+.LP
+\fBget-kit [--quiet] --name=\fINAME\fB --version=\fIVERSION\fB --iteration=\fIITERATION\fB
+.SH "DESCRIPTION"
+.LP
+The get-kit tool returns the details of the kit specified by the configuration parameters.
+.LP
+.SH "OPTIONS"
+.LP
+.TP
+\fB--name=\fINAME
+Kit name
+.TP
+\fB--version=\fIVERSION
+Kit version
+.TP
+\fB--iteration=\fIITERATION
+Kit iteration
+.TP
+\fB--quiet
+Do not display kit, only return success or failure result code.
+.LP
+.SH "Output formatting options"
+.LP
+.TP
+\fB--xml\fR
+XML formatted output
+.TP
+\fB--json\fR
+JSON formatted output
+.LP
+.SH "Common Tortuga Options"
+.LP
+.TP
+\fB-h, --help
+show this help message and exit.
+.TP
+\fB-?
+show this help message and exit.
+.TP
+\fB-v
+print version and exit.
+.TP
+\fB-d \fPCONSOLELOGLEVEL\fB, --debug=\fPCONSOLELOGLEVEL
+set debug level; valid values are: critical, error, warning, info, debug
+.TP
+\fB--username=\fPUSERNAME
+Credential to use when not running as root on the Installer.
+.TP
+\fB--password=\fPPASSWORD
+Credential to use when not running as root on the Installer.
+.\".SH "EXAMPLES"
+.\".LP
+.SH "AUTHORS"
+.LP
+Univa Support <support@univa.com>
+.SH "SEE ALSO"
+.LP
+install-kit(8)
+delete-kit(8)
+get-kit-list(8)

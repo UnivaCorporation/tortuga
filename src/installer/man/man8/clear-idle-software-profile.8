@@ -1,0 +1,47 @@
+.\" Copyright (c) 2011-2015 Univa
+.\" Copyright (c) 2010 Univa UD
+
+.SH "NAME"
+.LP
+clear-idle-software-profile - Remove idle software profile association from a hardware profile.
+.SH "SYNTAX"
+.LP
+\fBclear-idle-software-profile --hardware-profile=\fIHARDWAREPROFILENAME\fB 
+.SH "DESCRIPTION"
+.LP
+The clear-idle-software-profile tool removes the association between a hardware profile and its current idle software profile.
+.LP
+.SH "OPTIONS"
+.LP
+.TP
+\fB--hardware-profile=\fIHARDWAREPROFILENAME
+The name of the hardware profile to update.
+.LP
+.SH "Common Tortuga Options"
+.LP
+.TP
+\fB-h, --help
+show this help message and exit.
+.TP
+\fB-?
+show this help message and exit.
+.TP
+\fB-v
+print version and exit.
+.TP
+\fB-d \fPCONSOLELOGLEVEL\fB, --debug=\fPCONSOLELOGLEVEL
+set debug level; valid values are: critical, error, warning, info, debug
+.TP
+\fB--username=\fPUSERNAME
+Credential to use when not running as root on the Installer.
+.TP
+\fB--password=\fPPASSWORD
+Credential to use when not running as root on the Installer.
+.\".SH "EXAMPLES"
+.\".LP
+.SH "AUTHORS"
+.LP
+Univa Support <support@univa.com>
+.SH "SEE ALSO"
+.LP
+set-idle-software-profile(8)

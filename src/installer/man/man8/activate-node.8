@@ -1,0 +1,50 @@
+.\" Copyright (c) 2011-2015 Univa
+.\" Copyright (c) 2010 Univa UD
+
+.TH "activate-node" "8" "6.2" "Univa" "Tortuga"
+.SH "NAME"
+.LP
+activate-node \- The activate-node command transfers the given idle node to the given active software profile.
+.SH "SYNTAX"
+.LP
+\fBactivate-node --node \fINODENAME\fB [--software-profile \fISOFTWAREPROFILENAME\fB]
+.SH "DESCRIPTION"
+.LP
+The activate-node command transfers the given idle node to the given active software profile.
+.SH "OPTIONS"
+.LP
+.TP
+\fB--node=\fINODENAME
+Name of the node to activate.
+.TP
+\fB--software-profile=\fISOFTWAREPROFILENAME
+Name of active software profile to transfer node to.
+.LP
+.SH "Common Tortuga Options"
+.LP
+.TP
+\fB-h, --help
+show this help message and exit.
+.TP
+\fB-?
+show this help message and exit.
+.TP
+\fB-v
+print version and exit.
+.TP
+\fB-d \fICONSOLELOGLEVEL\fB, --debug=\fICONSOLELOGLEVEL
+set debug level; valid values are: critical, error, warning, info, debug
+.TP
+\fB--username=\fIUSERNAME
+Credential to use when not running as root on the Installer.
+.TP
+\fB--password=\fIPASSWORD
+Credential to use when not running as root on the Installer.
+.\".SH "EXAMPLES"
+.\".LP
+.SH "AUTHORS"
+.LP
+Univa Support <support@univa.com>
+.SH "SEE ALSO"
+.LP
+idle-node(8)

@@ -1,0 +1,54 @@
+.\" Copyright (c) 2011-2016 Univa
+.\" Copyright (c) 2010 Univa UD
+
+.TH "get-node-status" "8" "6.2" "Univa" "Tortuga"
+.SH "NAME"
+.LP
+get-node-status - Get the status of a node or all nodes.
+.SH "SYNTAX"
+.LP
+\fBget-node-status [--node=\fINODENAME\fb]
+.SH "DESCRIPTION"
+.LP
+The get-node-status tool displays the status of a node.  If the '--node' 
+option is not given, the status for all nodes is displayed.
+.LP
+.SH "OPTIONS"
+.LP
+.TP
+\fB-n \fINODENAME\fB, --node=\fINODENAME
+Output the status of the given node.
+.TP
+\fB--tag \fItag\fB, --tag \fItag=value
+Display only node(s) matching specified tag or tag=value
+.LP
+.SH "Common Tortuga Options"
+.LP
+.TP
+\fB-h, --help
+show this help message and exit.
+.TP
+\fB-?
+show this help message and exit.
+.TP
+\fB-v
+print version and exit.
+.TP
+\fB-d \fPCONSOLELOGLEVEL\fB, --debug=\fPCONSOLELOGLEVEL
+set debug level; valid values are: critical, error, warning, info, debug
+.TP
+\fB--username=\fPUSERNAME
+Credential to use when not running as root on the Installer.
+.TP
+\fB--password=\fPPASSWORD
+Credential to use when not running as root on the Installer.
+.\".SH "EXAMPLES"
+.\".LP
+.SH "AUTHORS"
+.LP
+Univa Support <support@univa.com>
+.SH "SEE ALSO"
+.LP
+idle-node(8)
+activate-node(8)
+uc-tag(8)

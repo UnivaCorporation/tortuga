@@ -1,0 +1,50 @@
+.\" Copyright (c) 2011-2015 Univa
+.\" Copyright (c) 2010 Univa UD
+
+.TH "revert-node-to-checkpoint" "8" "6.2" "Univa" "Tortuga"
+.SH "NAME"
+.LP
+revert-node-to-checkpoint - Reverts the given node back to the last checkpoint.
+.SH "SYNTAX"
+.LP
+\fBrevert-node-to-checkpoint --node=\fINODENAME\fB
+.SH "DESCRIPTION"
+.LP
+The revert-node-to-checkpoint tool reverts the given node back to the last checkpoint.
+
+NOTE: Both the node adapter and the storage adapter for the given node must support this operation.
+.LP
+.SH "OPTIONS"
+.LP
+.TP
+\fB--node=\fINODENAME\fB
+Name of node to revert.
+.LP
+.SH "Common Tortuga Options"
+.LP
+.TP
+\fB-h, --help
+show this help message and exit.
+.TP
+\fB-?
+show this help message and exit.
+.TP
+\fB-v
+print version and exit.
+.TP
+\fB-d \fPCONSOLELOGLEVEL\fB, --debug=\fPCONSOLELOGLEVEL
+set debug level; valid values are: critical, error, warning, info, debug
+.TP
+\fB--username=\fPUSERNAME
+Credential to use when not running as root on the Installer.
+.TP
+\fB--password=\fPPASSWORD
+Credential to use when not running as root on the Installer.
+.\".SH "EXAMPLES"
+.\".LP
+.SH "AUTHORS"
+.LP
+Univa Support <support@univa.com>
+.SH "SEE ALSO"
+.LP
+checkpoint-node(8)

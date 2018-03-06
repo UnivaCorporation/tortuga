@@ -1,0 +1,55 @@
+.\" Copyright (c) 2011-2015 Univa
+.\" Copyright (c) 2010 Univa UD
+
+.TH "migrate-node" "8" "6.2" "Univa" "Tortuga"
+.SH "NAME"
+.LP
+migrate-node - Migrate node from one parent to another.
+.SH "SYNTAX"
+.LP
+\fBmigrate-node [--with-shutdown] --node=\fINODENAME\fB --destination=\fIPARENT[,PARENT]\fB
+.SH "DESCRIPTION"
+.LP
+The migrate-node tool migrates a node from one parent node to another.
+
+NOTE: Both the node adapter and the storage adapter for the given node must support this operation.
+.LP
+.SH "OPTIONS"
+.LP
+.TP
+\fB--node=\fINODENAME\fB
+Name of node to migrate.
+.TP
+\fB--destination=\fIPARENT[,PARENT]\fB
+List of nodes which can be the destination.
+.TP
+\fB--with-shutdown
+Perform 'cold migration' (shutting down/restarting node)
+.LP
+.SH "Common Tortuga Options"
+.LP
+.TP
+\fB-h, --help
+show this help message and exit.
+.TP
+\fB-?
+show this help message and exit.
+.TP
+\fB-v
+print version and exit.
+.TP
+\fB-d \fPCONSOLELOGLEVEL\fB, --debug=\fPCONSOLELOGLEVEL
+set debug level; valid values are: critical, error, warning, info, debug
+.TP
+\fB--username=\fPUSERNAME
+Credential to use when not running as root on the Installer.
+.TP
+\fB--password=\fPPASSWORD
+Credential to use when not running as root on the Installer.
+.\".SH "EXAMPLES"
+.\".LP
+.SH "AUTHORS"
+.LP
+Univa Support <support@univa.com>
+.SH "SEE ALSO"
+.LP

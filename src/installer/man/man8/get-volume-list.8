@@ -1,0 +1,41 @@
+.\" Copyright (c) 2011-2015 Univa
+.\" Copyright (c) 2010 Univa UD
+
+.TH "get-volume-list" "8" "6.2" "Univa" "Tortuga"
+.SH "NAME"
+.LP
+get-volume-list - Get the list of volumes in the SAN system optionally by associated node.
+.SH "SYNTAX"
+.LP
+\fBget-volume-list [--node NODENAME]
+.SH "DESCRIPTION"
+The get-volume-list tool displays the current storage volumes in the systemi by default.
+If a node name is passed only the volumes attached to that node are displayed.
+.SH "OPTIONS"
+.TP
+\fB--node=\fINODENAME
+List volumes associated with this node only
+.SH "Common Tortuga Options"
+.TP
+\fB-h, --help
+show this help message and exit.
+.TP
+\fB-?
+show this help message and exit.
+.TP
+\fB-v
+print version and exit.
+.TP
+\fB-d \fPCONSOLELOGLEVEL\fB, --debug=\fPCONSOLELOGLEVEL
+set debug level; valid values are: critical, error, warning, info, debug
+.TP
+\fB--username=\fPUSERNAME
+Credential to use when not running as root on the Installer.
+.TP
+\fB--password=\fPPASSWORD
+Credential to use when not running as root on the Installer.
+\".SH "EXAMPLES"
+.SH "AUTHORS"
+Univa Support <support@univa.com>
+.SH "SEE ALSO"
+add-volume(8) add-volume-to-node(8) remove-volume-from-node(8) delete-volume(8)

@@ -1,0 +1,36 @@
+.\" Copyright (c) 2007 Platform Computing Inc
+.TH "genconfig" "8" "6.2" "Univa" "Tortuga"
+.SH "NAME"
+.LP 
+genconfig \- Tortuga/Tortuga configuration file generator.
+.SH "SYNTAX"
+.LP 
+\fBgenconfig\fR \fBPlugin\fR \fBPlugin_args\fR
+
+.SH "DESCRIPTION"
+.LP 
+Genconfig is a tool for querying the database to generate configuration files
+.LP 
+Genconfig uses a plugin mechanism.  Each plugin generates a different output.
+.LP 
+The plugins may require additional arguments to run.  This can be determined by running: \fBgenconfig \-h <Plugin>\fR 
+.br 
+This will output the help text for that plugin.
+.SH "OPTIONS"
+.LP 
+.TP 
+\fBPlugin\fR
+.br 
+The name of the plugin to run.
+.TP 
+\fBPlugin_args\fR
+.br 
+Arguments that are needed by the plugin to operate.
+.TP 
+.SH "FILES"
+.LP 
+.TP 
+/opt/tortuga/lib/plugins/genconfig/*
+.SH "AUTHORS"
+.LP 
+Mark Black, <mblack_at_platform_dot_com>

@@ -1,0 +1,49 @@
+.\" Copyright (c) 2011-2015 Univa
+.\" Copyright (c) 2010 Univa UD
+
+.TH "get-usable-idle-nodes" "8" "6.2" "Univa" "Tortuga"
+.SH "NAME"
+.LP
+get-usable-idle-nodes - Returns list of nodes able to use specified software profile.
+.SH "SYNTAX"
+.LP
+\fBget-usable-idle-nodes --software-profile=\fISOFTWAREPROFILENAME\fB
+.SH "DESCRIPTION"
+.LP
+The get-usable-nodes tool returns the list of nodes that are able to use the specified software profile.
+.LP
+.SH "OPTIONS"
+.LP
+.TP
+\fB--software-profile=\fISOFTWAREPROFILENAME\fB
+Software profile for which to retrieve list of idle nodes.
+.LP
+.SH "Common Tortuga Options"
+.LP
+.TP
+\fB-h, --help
+show this help message and exit.
+.TP
+\fB-?
+show this help message and exit.
+.TP
+\fB-v
+print version and exit.
+.TP
+\fB-d \fPCONSOLELOGLEVEL\fB, --debug=\fPCONSOLELOGLEVEL
+set debug level; valid values are: critical, error, warning, info, debug
+.TP
+\fB--username=\fPUSERNAME
+Credential to use when not running as root on the Installer.
+.TP
+\fB--password=\fPPASSWORD
+Credential to use when not running as root on the Installer.
+.\".SH "EXAMPLES"
+.\".LP
+.SH "AUTHORS"
+.LP
+Univa Support <support@univa.com>
+.SH "SEE ALSO"
+.LP
+activate-node(8)
+idle-node(8)
