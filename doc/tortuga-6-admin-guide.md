@@ -1,9 +1,3 @@
-% Tortuga 6.3.0 Installation and Administration Guide
-% Univa Corporation &lt;support@univa.com&gt;
-% March 2018 -- Version 1.23
-
-\newpage
-
 # About This Guide
 
 This guide contains information for IT staff and end-users who will be installing, configuring, and managing Tortuga 6.3. Information about specific software kits is provided in the associated kit guides.
@@ -18,9 +12,7 @@ For those eager to get started, consult the "Quickstart" section for a quick run
 
 All trademarks mentioned within this document are the property of their respective owners.
 
-\newpage
-
-# Tortuga Quickstart {#quickstart}
+# Tortuga Quickstart
 
 ## Manual quickstart installation
 
@@ -148,8 +140,6 @@ Commands listed in this "Quickstart" section are intended to be run as the
 
                 yum-config-manager --enable rhui-REGION-rhel-server-optional
 
-\newpage
-
 ### Quickstart Installation
 
 1. Extract Tortuga distribution tarball
@@ -219,7 +209,6 @@ Commands listed in this "Quickstart" section are intended to be run as the
     managed compute nodes.
 
         enable-component -p dns
-        /opt/puppetlabs/bin/puppet agent --verbose --onetime --no-daemonize
 
     While not required, it is also possible to enable local DNS name
     resolution to provide support for custom DNS domain names when Tortuga
@@ -233,7 +222,6 @@ Commands listed in this "Quickstart" section are intended to be run as the
     Anaconda/Kickstart node provisioning mechanism.
 
         enable-component -p dhcpd
-        /opt/puppetlabs/bin/puppet agent --verbose --onetime --no-daemonize
 
 1. (*optional*) Add provisioning network interface
 
@@ -262,7 +250,6 @@ Commands listed in this "Quickstart" section are intended to be run as the
     For example, to install CentOS mirror URL:
 
         install-os-kit --mirror --media http://<url to CentOS mirror>
-        /opt/puppetlabs/bin/puppet agent --verbose --onetime --no-daemonize
 
     This will instruct Tortuga to proxy HTTP access to the provided CentOS
     mirror from Tortuga-managed compute nodes on the provisioning network
@@ -459,16 +446,14 @@ Commands listed in this "Quickstart" section are intended to be run as the
     1. Enable Grid Engine `qmaster` component on Tortuga installer.
 
             enable-component -p qmaster
-            /opt/puppetlabs/bin/puppet agent --onetime --verbose --no-daemonize
 
     1. Validate installation of `qmaster`
 
         It is recommended to validate the installation of the `qmaster`.
-	
-	Check the version of UGE kit that was installed, either by looking for 
-	the version in the kit's file name or by running
-	
-	    ls -ld /opt/uge-*
+
+    Check the version of UGE kit that was installed, either by looking for 
+    the version in the kit's file name or by running
+    `ls -ld /opt/uge-*`
 
         Supposing the version that was installed is `8.5.4`, source the UGE environment by running
 
@@ -536,8 +521,6 @@ Commands listed in this "Quickstart" section are intended to be run as the
     Tortuga automatically configures key-based authentication for managed nodes
     using the `root` user SSH credentials.
 
-\newpage
-
 # About Tortuga
 
 In today's datacenter, it is no longer sufficient to simply install and configure systems, then hand them over to users. Maintenance and upgrades require frequent adjustments, hardware advances arrive faster than ever, and IT staff are expected to provide users with the "latest and greatest" technologies without interrupting their work.
@@ -568,8 +551,6 @@ Here are just a few examples of what Tortuga can do. Note that some of these exa
 - Integrate with application software and reconfigure systems based on cost, current use, or any kind of end-user customized metric.
 - Enable "cloud bursting" to get users' the critical resources needed to complete a time-sensitive project on-time and on-budget, especially when the time and cost associated with traditional methods of purchasing and installing new hardware are impractical.
 
-\newpage
-
 ## Supporting the Datacenter Lifecycle
 
 Tortuga assists in performing common tasks supporting the lifecycle of a datacenter server.
@@ -584,8 +565,6 @@ Tortuga performs *reallocation* of "compute" nodes from one task to another.
 
 Tortuga obtains resources from clouds to *cloud burst*, virtually integrating public and private clouds into a single, unified, secure datacenter.
 
-\newpage
-
 ## Understanding Tortuga Architecture
 
 Tortuga treats datacenters, virtual machines, and cloud computing resources or *instances* as a *cluster*. Unlike the traditional use of this term, however, Tortuga clusters can be subdivided to cater to specific users, tasks, or functions.
@@ -595,8 +574,6 @@ Clusters in Tortuga are collections of *nodes*. A node is simply a representatio
 Most nodes in Tortuga are called *compute nodes*, regardless of what task they are performing. There is also a special node, called the *installer node* (also sometimes referred to as the "primary installer"), which is the node actually running the Tortuga software. It is responsible for managing the cluster, the software applications running on nodes, and can also provision nodes.
 
 Nodes in Tortuga are managed through the definition of *hardware profiles* and *software profiles*. These profiles tell Tortuga how nodes should be configured (or even if they should be managed by Tortuga at all), and are the building blocks used to manage a cluster.
-
-\newpage
 
 # Detailed Installation Guide
 
@@ -830,8 +807,6 @@ The depot directory may be mounted from a remote server, provided it is mounted 
 
 Tortuga maintains its own user namespace. These users can be designated as administrators of specific hardware and software profiles. The default Tortuga installation has a single administrator. Tortuga users can be added, deleted, and passwords changed, after setup is complete.
 
-\newpage
-
 # Tortuga Fundamentals
 
 ## Command-line interface
@@ -844,8 +819,6 @@ Useful options accepted by all Tortuga commands include:
 - `-v` -- print the version of the Tortuga command and exit
 - `--username USERNAME` -- Specifies a Tortuga username
 - `--password PASSWORD` -- Specifies a Tortuga password
-
-\newpage
 
 ## Software and Hardware profiles
 
@@ -1046,8 +1019,6 @@ The Tortuga administrator can create mappings using the command:
 
 Hardware and software profiles are unmapped using the `delete-profile-mapping` command.
 
-\newpage
-
 ## Kits and Components
 
 ### Overview
@@ -1223,9 +1194,6 @@ This component must be enabled to provision *local* (non-cloud) nodes.
 Enable the `dhcpd` component with the command:
 
     enable-component -p base-6.3.0-0 dhcpd-6.3
-    /opt/puppetlabs/bin/puppet agent --onetime --no-daemonize --verbose
-
-`/opt/puppetlabs/bin/puppet agent --onetime --no-daemonize` is used to synchronize only the Tortuga installer. `schedule-update` could also be used (as described above), however since this component is only applicable to the installer node, it is unnecessary to schedule an entire cluster update.
 
 #### Base component: dns
 
@@ -1238,7 +1206,6 @@ When enabled, the Tortuga installer node will automatically set up and configure
 Enable the `dns` component with the command:
 
     enable-component -p base-6.3.0-0 dns-6.3
-    /opt/puppetlabs/bin/puppet agent --onetime --no-daemonize
 
 ##### Configuring Tortuga private DNS domain
 
@@ -1305,8 +1272,6 @@ Normally this component must be enabled to provision physical nodes. It is not
 necessary to enable this component if the `pdsh` program is already in the
 system `PATH` for every compute node.
 
-\newpage
-
 ## Users
 
 Although Tortuga must be installed as the `root` user, and Tortuga commands will work when run as the root user, it may not always be desirable to do this for security reasons. Tortuga supports Tortuga-specific users so non-system accounts can run commands. Tortuga users *are not the same as system users*, and different system users are not prohibited from using the same Tortuga username/password.
@@ -1316,8 +1281,6 @@ The Tortuga administrative user is created during Tortuga setup. Tortuga command
 The commands `add-admin`, `delete-admin`, `get-admin`, `get-admin-list`, and `update-admin` manage Tortuga-specific users. Compute nodes in the cluster are accessed "normally" using the standard access method(s) for their operating systems.
 
 The commands `add-admin-to-profile` and `delete-admin-from-profile` set the hardware and/or software profiles to which a user has access. Other than the main Tortuga administrative user, users should only be granted access to the profiles they will use.
-
-\newpage
 
 # Configuring Tortuga for provisioning
 
@@ -1511,8 +1474,6 @@ Nodes provisioned will be assigned every other IP addresses.
 
 It is unnecessary to set the VLAN options or DHCP/static options in the provisioning network when following the configuration actions described earlier in this section.
 
-\newpage
-
 ### Setting up NAT for Tortuga compute nodes
 
 Use the following commands to enable IP forwarding through the Tortuga installer along with network address translation (NAT) for the compute nodes:
@@ -1529,8 +1490,6 @@ In this example, it is assumed `eth0` on the Tortuga installer is connected to t
     /sbin/iptables -A FORWARD -i eth0 -o eth1 -m state \
         --state RELATED,ESTABLISHED -j ACCEPT
     /sbin/iptables -A FORWARD -i eth1 -o eth0 -j ACCEPT
-
-\newpage
 
 # Managing Clusters
 
@@ -1786,8 +1745,6 @@ The `uc-tag delete` command removes (unregisters) tag and removes it from all re
 #### Hardware profiles
 
     get-hardware-profile-list --tag <key>
-
-\newpage
 
 # Advanced Topics
 
@@ -2318,8 +2275,6 @@ For more information, consult the [Language: Relationships and
 Ordering](http://docs.puppet.com/puppet/latest/reference/lang_relationships.html)
 section of the Puppet documentation.
 
-\newpage
-
 # Resource Adapters
 
 Resource adapters are the "connectors" between Tortuga and virtualization and cloud platforms.
@@ -2459,8 +2414,6 @@ The following system log files will also contain output as a result of Tortuga b
 - `/var/log/httpd/*`
 - `/var/log/mysqld.log`
 
-\newpage
-
 ## Troubleshooting failed Tortuga installation
 
 There are several reasons why Tortuga may fail to install successfully:
@@ -2515,8 +2468,6 @@ There is usually one cause for failed compute node provisioning and that is netw
 
     Tortuga **cannot** function correctly in such an environment and must "own" exclusive access to the DHCP and DNS services on the private network it is managing.
 
-\newpage
-
 # Appendix A: Tortuga End-User License Agreement (EULA)
 
 Copyright 2008-2018 Univa Corporation
@@ -2533,8 +2484,6 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-\newpage
-
 # Appendix B: Univa-supplied Hardware and Software Profile Templates # {#appendix_b}
 
 The following hardware profile templates are supplied with the base installation of Tortuga:
@@ -2545,8 +2494,6 @@ The following software profile templates are supplied with the base installation
 
 - `defaultSoftwareProfile.tmpl.xml` -- This template is normally the one you will use for compute nodes. It allocates a swap partition using the recommended operating system size and the remainder is used by the the root filesystem. If the node is virtual, it will by default allocate a 16GB disk.
 - `defaultIdleComputeSoftwareProfile.tmpl.xml` -- This template can be used to create an "idle" software profile for use by a physical node hardware profile (see the hardware profile section for details). It creates the same minimal disk layout as the "small" template above, intended to hold nothing except the operating system.
-
-\newpage
 
 # Appendix C: Uninstalling Tortuga {#appendix_c}
 
