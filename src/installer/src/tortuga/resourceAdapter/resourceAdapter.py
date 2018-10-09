@@ -23,9 +23,9 @@ import sys
 import traceback
 from typing import Any, Dict, List, Optional
 
-import gevent
 from sqlalchemy.orm.session import Session
 
+import gevent
 from tortuga.addhost.addHostManager import AddHostManager
 from tortuga.config.configManager import ConfigManager
 from tortuga.db.models.hardwareProfile import HardwareProfile
@@ -41,6 +41,7 @@ from tortuga.exceptions.configurationError import ConfigurationError
 from tortuga.exceptions.nicNotFound import NicNotFound
 from tortuga.exceptions.resourceNotFound import ResourceNotFound
 from tortuga.exceptions.unsupportedOperation import UnsupportedOperation
+from tortuga.kit.actions.manager import KitActionsManager
 from tortuga.objects.node import Node as TortugaNode
 from tortuga.os_utility.osUtility import getOsObjectFactory
 from tortuga.parameter.parameterApi import ParameterApi
@@ -150,9 +151,22 @@ class ResourceAdapter(UserDataMixin): \
 
     def validate_start_arguments(self, addNodesRequest: dict,
                                  dbHardwareProfile: HardwareProfile,
-                                 dbSoftwareProfile: SoftwareProfile):
-        self.__trace(
-            addNodesRequest, dbHardwareProfile, dbSoftwareProfile)
+                                 dbSoftwareProfile: SoftwareProfile): \
+            # pylint: disable=unused-argument
+        """
+        Validate arguments (eventually) passed to start() API
+        """
+
+        cfgname = addNodesRequest.get('resource_adapter_configuration')
+        if cfgname is None:
+            # use default resource adapter configuration, if set
+            cfgname = dbHardwareProfile.default_resource_adapter_config.name \
+                if dbHardwareProfile.default_resource_adapter_config else \
+                'Default'
+
+        # ensure addNodesRequest reflects resource adapter configuration
+        # profile being used
+        addNodesRequest['resource_adapter_configuration'] = cfgname
 
     def stop(self, hardwareProfileName: str, deviceName: str):
         self.__trace(hardwareProfileName, deviceName)
@@ -262,7 +276,7 @@ class ResourceAdapter(UserDataMixin): \
     def getLogger(self):
         return self._logger
 
-    def validate_config(self, profile: str = 'default') -> ConfigurationValidator:
+    def validate_config(self, profile: str = 'Default') -> ConfigurationValidator:
         """
         Validates the configuration profile.
 
@@ -290,7 +304,7 @@ class ResourceAdapter(UserDataMixin): \
         #
         # Load settings from a specific profile, if one was specified
         #
-        if profile and profile != 'default':
+        if profile and profile != 'Default':
             validator.load(self._load_config_from_database(profile))
 
         #
@@ -301,7 +315,7 @@ class ResourceAdapter(UserDataMixin): \
         return validator
 
     def getResourceAdapterConfig(self,
-                                 sectionName: str = 'default'
+                                 sectionName: str = 'Default'
                                  ) -> Dict[str, Any]:
         """
         Gets the resource adatper configuration for the specified profile.
@@ -352,7 +366,7 @@ class ResourceAdapter(UserDataMixin): \
         return config
 
     def _load_config_from_database(self,
-                                   profile: str = 'default'
+                                   profile: str = 'Default'
                                    ) -> Dict[str, str]:
         """
         Loads a configuration profile from the database.
@@ -520,28 +534,19 @@ class ResourceAdapter(UserDataMixin): \
     def _pre_add_host(
             self, name: str, hwprofilename: str, swprofilename: str,
             ip: Optional[str]) -> None:
-        # Perform "pre-add-host" operation
-        command = ('sudo %s/pre-add-host'
-                   ' --hardware-profile %s'
-                   ' --software-profile %s'
-                   ' --host-name %s' % (
-                       self._cm.getBinDir(),
-                       hwprofilename,
-                       swprofilename,
-                       name))
+        """
+        Call pre-add host component actions
+        """
 
-        if ip:
-            command += ' --ip %s' % (ip)
+        kitmgr = KitActionsManager()
+        kitmgr.session = self.session
 
-        self.getLogger().debug('calling command= [%s]' % (command))
-
-        p = subprocess.Popen(
-            command, shell=True, stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT, close_fds=True)
-
-        p.communicate()
-
-        p.wait()
+        kitmgr.pre_add_host(
+            hwprofilename,
+            swprofilename,
+            name,
+            ip
+        )
 
     @property
     def installer_public_hostname(self) -> str:
@@ -678,7 +683,7 @@ class ResourceAdapter(UserDataMixin): \
         override_config: Dict[str, Any] = {}
         if node.instance and \
                 node.instance.resource_adapter_configuration and \
-                node.instance.resource_adapter_configuration.name != 'default':
+                node.instance.resource_adapter_configuration.name != 'Default':
             for c in node.instance.resource_adapter_configuration.configuration:
                 override_config[c.key] = c.value
 
@@ -716,5 +721,5 @@ class ResourceAdapter(UserDataMixin): \
         return ResourceAdapterConfigDbHandler().get(
             session,
             self.__adaptername__,
-            name if name else 'default',
+            name if name else 'Default',
         )

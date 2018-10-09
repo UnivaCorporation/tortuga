@@ -19,6 +19,7 @@ import uuid
 from typing import List, Optional
 
 from sqlalchemy.orm.session import Session
+
 from tortuga.db.hardwareProfilesDbHandler import HardwareProfilesDbHandler
 from tortuga.db.models.tag import Tag
 from tortuga.db.nodeDbApi import NodeDbApi
