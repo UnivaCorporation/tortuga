@@ -96,17 +96,21 @@ class KitWsApi(TortugaWsApi):
         except Exception as ex:
             raise TortugaException(exception=ex)
 
-    def getKitList(self):
+    def getKitList(self, installed_only: bool = True):
         """
         Get kit list.
 
-            Returns:
-                [kits]
-            Throws:
-                TortugaException
+        :param bool installed_only: only list kits that are installed
+
+        :raises TortugaException:
+
+        :returns:                   the list of kits
+
         """
 
         url = 'kits/'
+        if not installed_only:
+            url += '?all=1'
 
         try:
             responseDict = self.get(url)

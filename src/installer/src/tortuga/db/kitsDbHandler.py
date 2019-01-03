@@ -15,7 +15,7 @@
 # pylint: disable=not-callable,multiple-statements,no-member,no-self-use
 # pylint; disable=no-name-in-module
 
-from typing import Optional, Union
+from typing import Optional
 
 from sqlalchemy import and_
 from sqlalchemy.orm.exc import MultipleResultsFound, NoResultFound
@@ -67,8 +67,7 @@ class KitsDbHandler(TortugaDbObjectHandler):
         """
 
         try:
-            if version is not None and version is not None and \
-                    iteration is not None:
+            if version is not None and iteration is not None:
                 dbKitQuery = session.query(Kit).filter(
                     and_(Kit.name == name,
                          Kit.version == version,

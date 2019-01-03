@@ -54,12 +54,15 @@ class KitDbApi(TortugaDbApi):
                 session, name, version, iteration)
 
             kit = Kit.getFromDbDict(dbKit.__dict__)
+            kit.setStatus(Kit.STATUS_INSTALLED)
 
             return self.__retrieveAllKitData(dbKit, kit)
+
         except TortugaException:
             raise
+
         except Exception as ex:
-            self.getLogger().exception('%s' % ex)
+            self.getLogger().exception(str(ex))
             raise
 
     def __retrieveAllKitData(self, dbKit, kit):
@@ -97,34 +100,45 @@ class KitDbApi(TortugaDbApi):
 
         try:
             dbKit = self._kitsDbHandler.getKitById(session, id_)
+
             kit = Kit.getFromDbDict(dbKit.__dict__)
+            kit.setStatus(Kit.STATUS_INSTALLED)
+
             return self.__retrieveAllKitData(dbKit, kit)
+
         except TortugaException:
             raise
+
         except Exception as ex:
-            self.getLogger().exception('%s' % ex)
+            self.getLogger().exception(str(ex))
             raise
 
     def getKitList(self, session: Session,
                    os_kits_only: Optional[bool] = False):
         """
         Get list of all available or os kits only from the db
-        """
 
+        """
         try:
             kits = []
 
-            for kit in self._kitsDbHandler.getKitList(
-                    session, os_kits_only=os_kits_only):
-                self.loadRelations(kit, {'components': True})
+            db_kits = self._kitsDbHandler.getKitList(
+                session, os_kits_only=os_kits_only)
 
-                kits.append(Kit.getFromDbDict(kit.__dict__))
+            for db_kit in db_kits:
+                self.loadRelations(db_kit, {'components': True})
+
+                kit = Kit.getFromDbDict(db_kit.__dict__)
+                kit.setStatus(Kit.STATUS_INSTALLED)
+                kits.append(kit)
 
             return TortugaObjectList(kits)
+
         except TortugaException:
             raise
+
         except Exception as ex:
-            self.getLogger().exception('%s' % (ex))
+            self.getLogger().exception(str(ex))
             raise
 
     def addKit(self, session: Session, kit):
@@ -184,7 +198,7 @@ class KitDbApi(TortugaDbApi):
         except Exception as ex:
             session.rollback()
 
-            self.getLogger().exception('%s' % ex)
+            self.getLogger().exception(str(ex))
             raise
 
     def addComponentsToKit(self, session: Session, kit, compList):
@@ -208,5 +222,5 @@ class KitDbApi(TortugaDbApi):
             raise
         except Exception as ex:
             session.rollback()
-            self.getLogger().exception('%s' % ex)
+            self.getLogger().exception(str(ex))
             raise

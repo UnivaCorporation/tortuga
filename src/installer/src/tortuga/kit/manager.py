@@ -13,7 +13,9 @@
 # limitations under the License.
 
 import configparser
+import json
 import os
+from pathlib import Path
 import time
 import urllib.error
 import urllib.parse
@@ -25,7 +27,6 @@ from tortuga.boot.distro import DistributionFactory
 from tortuga.config import VERSION, version_is_compatible
 from tortuga.config.configManager import ConfigManager
 from tortuga.db import componentDbApi
-from tortuga.db.dbManager import DbManager
 from tortuga.db.kitDbApi import KitDbApi
 from tortuga.exceptions.eulaAcceptanceRequired import EulaAcceptanceRequired
 from tortuga.exceptions.kitAlreadyExists import KitAlreadyExists
@@ -38,6 +39,7 @@ from tortuga.exceptions.softwareProfileComponentAlreadyExists import \
 from tortuga.exceptions.unrecognizedKitMedia import UnrecognizedKitMedia
 from tortuga.helper import osHelper
 from tortuga.kit import utils
+from tortuga.kit.metadata import KIT_METADATA_FILE, KitMetadataSchema
 from tortuga.kit.mountManager import MountManager
 from tortuga.kit.utils import format_kit_descriptor
 from tortuga.objects.component import Component
@@ -68,31 +70,166 @@ class KitManager(TortugaObjectManager):
         self._kits_root = self._config_manager.getKitDir()
         self._component_db_api = componentDbApi.ComponentDbApi()
 
-    def getKitList(self, session: Session):
+    def getKitList(self, session: Session, installed_only=True):
         """
         Get all installed kits.
 
-        """
-        return self._kit_db_api.getKitList(session)
+        :param Session session:     the current database session
+        :param bool installed_only: whether or not to include kits that have
+                                    had installation problems
 
-    def getKit(self, session: Session, name, version=None, iteration=None):
+        :return: the list of kits
+
+        """
+        kit_list = self._kit_db_api.getKitList(session)
+
+        if not installed_only:
+            kit_list.extend(self._get_non_installed_kits(session))
+
+        return kit_list
+
+    def _get_non_installed_kits(self, session: Session) -> List[Kit]:
+        """
+        Gets a list of kits that exist in the kits directory, but that are
+        not registered as installed.
+
+        :param session: the current database session
+
+        :return:        the list of non-installed kits
+
+        """
+        kit_list = []
+
+        kits_root = Path(self._kits_root)
+
+        for kit_dir in kits_root.iterdir():
+            #
+            # If it is not a directory, then we assume it isn't a kit
+            #
+            if not kit_dir.is_dir():
+                continue
+
+            kit = Kit()
+
+            #
+            # Attempt to find the metadata file
+            #
+            kit_json = kit_dir / KIT_METADATA_FILE
+            if not kit_json.exists():
+                #
+                # Set the name to something so that we can reference it
+                # somehow
+                #
+                kit.setName(kit_dir.name)
+                kit.setDirName(kit_dir.name)
+                kit.setStatus(Kit.STATUS_INVALID)
+                kit.setStatusMessage(
+                    'Metadata file not found: {}'.format(KIT_METADATA_FILE)
+                )
+                kit_list.append(kit)
+                continue
+
+            #
+            # Attempt to load the metadata file
+            #
+            try:
+                with kit_json.open() as kit_meta_file:
+                    meta_dict = json.load(kit_meta_file)
+
+            except Exception as ex:
+                kit.setName(kit_dir.name)
+                kit.setDirName(kit_dir.name)
+                kit.setStatus(Kit.STATUS_INVALID)
+                kit.setStatusMessage(
+                    'Error loading metadata file: {}'.format(str(ex))
+                )
+                kit_list.append(kit)
+                continue
+
+            #
+            # Attempt to validate the metadata
+            #
+            if not isinstance(meta_dict, dict):
+                meta_dict = {}
+            errors = KitMetadataSchema().validate(meta_dict)
+            if errors:
+                kit.setName(meta_dict.get('name', kit_dir.name))
+                kit.setVersion(meta_dict.get('version'))
+                kit.setIteration(meta_dict.get('iteration'))
+                kit.setDirName(kit_dir.name)
+                kit.setStatus(Kit.STATUS_INVALID)
+                kit.setStatusMessage(
+                    'Kit metadata validation error: '.format(errors)
+                )
+                kit_list.append(kit)
+                continue
+
+            #
+            # See if kit is installed. If it is installed, we just ignore it.
+            #
+            try:
+                self._kit_db_api.getKit(session, meta_dict['name'],
+                                        meta_dict['version'],
+                                        meta_dict['iteration'])
+                continue
+
+            except KitNotFound:
+                kit.setName(meta_dict['name'])
+                kit.setVersion(meta_dict['version'])
+                kit.setIteration(meta_dict['iteration'])
+                kit.setDescription(meta_dict['description'])
+                kit.setDirName(kit_dir.name)
+                kit.setStatus(Kit.STATUS_UNINSTALLED)
+                kit_list.append(kit)
+                continue
+
+        return kit_list
+
+    def getKit(self, session: Session, name, version=None, iteration=None,
+               installed_only=True):
         """
         Get a single kit by name, and optionally version and/or iteration.
 
-        :param name:      the kit name
-        :param version:   the kit version
-        :param iteration: the kit iteration
-        :return:          the kit instance
+        :param session:        the database sessioni
+        :param name:           the kit name
+        :param version:        the kit version
+        :param iteration:      the kit iteration
+        :param installed_only: whether or not to include kits that are not
+                               installed
+
+        :raises KitNotFound:   if kit is not found
+
+        :return:               the kit instance
 
         """
-        return self._kit_db_api.getKit(session, name, version, iteration)
+        kit_list = self.getKitList(session, installed_only)
 
-    def getKitById(self,session: Session, id_):
+        for kit in kit_list:
+            if kit.getName() == name:
+                if version is not None:
+                    if kit.getVersion() == version:
+                        if iteration is not None:
+                            if kit.getIteration() == iteration:
+                                return kit
+                        else:
+                            return kit
+                    else:
+                        return kit
+                else:
+                    return kit
+
+        raise KitNotFound()
+
+    def getKitById(self, session: Session, id_):
         """
         Get a single kit by id.
 
-        :param id_: the kit id
-        :return:    the kit instance
+        :param session:      the database session
+        :param id_:          the kit id
+
+        :raises KitNotFound: if kit is not found
+
+        :return:             the kit instance
 
         """
         return self._kit_db_api.getKitById(session, id_)
@@ -100,6 +237,7 @@ class KitManager(TortugaObjectManager):
     def get_kit_url(self, name, version, iteration):
         kit = Kit(name, version, iteration)
         native_repo = repoManager.getRepo()
+
         return os.path.join(
             native_repo.getRemoteUrl(), kit.getTarBz2FileName())
 
@@ -661,22 +799,38 @@ class KitManager(TortugaObjectManager):
         """
         Delete a kit.
 
+        :param session:   a database session instance
         :param name:      the kit name
         :param version:   the kit version
         :param iteration: the kit iteration
         :param force:     whether or not to force the deletion
 
         """
-        kit = self.getKit(session, name, version, iteration)
+        kit = self.getKit(session, name, version, iteration,
+                          installed_only=False)
 
         if kit.getIsOs():
             self._delete_os_kit(session, kit, force)
-        else:
+
+        elif kit.getStatus() == Kit.STATUS_INSTALLED:
             self._delete_kit(session, kit, force)
+
+        else:
+            self._cleanup_kit(session, kit, force)
 
         self.getLogger().info('Deleted kit: {}'.format(kit))
 
-    def _delete_kit(self, session, kit, force):
+    def _delete_os_kit(self, session: Session, kit, force):
+        """
+        Deletes an OS kit.
+
+        :param kit:   the Kit instance
+        :param force: whether or not to force the deletion
+
+        """
+        self._uninstall_kit(session, kit, force)
+
+    def _delete_kit(self, session: Session, kit: Kit, force: bool):
         """
         Deletes a regular kit.
 
@@ -696,20 +850,45 @@ class KitManager(TortugaObjectManager):
             installer.run_action('uninstall_puppet_modules')
             installer.run_action('post_uninstall')
 
-    def _delete_os_kit(self, session: Session, kit, force):
-        """
-        Deletes an OS kit.
+    def _cleanup_kit(self, session: Session, kit: Kit, force: bool):
+        kit_install_path = os.path.join(self._kits_root, kit.getDirName())
+        self.getLogger().info(
+            'Cleaning-up improperly installed kit from {}'.format(
+                kit_install_path)
+        )
+        if os.path.exists(kit_install_path):
+            kit_spec = (kit.getName(), kit.getVersion(), kit.getIteration())
 
-        :param kit:   the Kit instance
-        :param force: whether or not to force the deletion
+            installer = None
+            try:
+                installer = get_kit_installer(kit_spec)()
+                installer.session = session
 
-        """
-        osi = kit.getComponentList()[0].getOsInfoList()[0]
-        repo_dir = os.path.join(kit.getName(), kit.getVersion(),
-                                osi.getArch())
-        self._uninstall_kit(session, kit, force)
+            except KitNotFound:
+                pass
 
-    def _uninstall_kit(self, session: Session, kit, force):
+            self._uninstall_kit(session, kit, force, skip_db=True)
+
+            if installer:
+                try:
+                    installer.run_action('uninstall_puppet_modules')
+                except Exception as ex:
+                    self.getLogger().warning(
+                        'Error uninstalling puppet modules: {}'.format(
+                            str(ex)
+                        )
+                    )
+                try:
+                    installer.run_action('post_uninstall')
+                except Exception as ex:
+                    self.getLogger().warning(
+                        'Error running post-install: {}'.format(
+                            str(ex)
+                        )
+                    )
+
+    def _uninstall_kit(self, session: Session, kit: Kit, force: bool,
+                       skip_db: bool = False):
         """
         Uninstalls the kit and it's file repos.
 
@@ -722,8 +901,10 @@ class KitManager(TortugaObjectManager):
         #
         # Remove the kit from the DB
         #
-        self._kit_db_api.deleteKit(session, kit.getName(), kit.getVersion(),
-                                   kit.getIteration(), force=force)
+        if not skip_db:
+            self._kit_db_api.deleteKit(session, kit.getName(),
+                                       kit.getVersion(), kit.getIteration(),
+                                       force=force)
 
         #
         # Remove the files and repo
@@ -758,8 +939,7 @@ class KitManager(TortugaObjectManager):
         #
         # Remove the kit archive dir
         #
-        kit_arch_dir = os.path.join(repoManager.getKitArchiveDir(),
-                                    kit.getDirName())
+        kit_arch_dir = os.path.join(self._kits_root, kit.getDirName())
         if os.path.exists(kit_arch_dir):
             self.getLogger().debug(
                 'Removing kit archive dir: {}'.format(kit_arch_dir))

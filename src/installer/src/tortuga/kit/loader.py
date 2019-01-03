@@ -31,13 +31,18 @@ def load_kits():
 
     """
     config_manager = ConfigManager()
+
     kits_dir = config_manager.getKitDir()
-    kits_dir_list = os.listdir(config_manager.getKitDir()) \
-            if Path(config_manager.getKitDir()).exists() else []
+    kits_dir_list = []
+    if Path(kits_dir).exists():
+        kits_dir_list = os.listdir(kits_dir)
+
     for entry in kits_dir_list:
         kit_search_path = os.path.join(kits_dir, entry)
+
         if not os.path.isdir(kit_search_path):
             continue
+
         kit_meta_path = os.path.join(kit_search_path, 'kit.json')
         if os.path.exists(kit_meta_path):
             if kit_search_path not in sys.path:
@@ -45,4 +50,5 @@ def load_kits():
                     'Adding kit search path to sys.path: {}'.format(
                         kit_search_path))
                 sys.path.insert(0, kit_search_path)
+
     discover_kit_installers()

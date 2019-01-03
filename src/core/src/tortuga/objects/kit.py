@@ -30,14 +30,70 @@ class Kit(TortugaObject): \
 
     ROOT_TAG = 'kit'
 
-    def __init__(self, name=None, version=None, iteration=None):
-        TortugaObject.__init__(self, {
-            'name': name,
-            'version': version,
-            'iteration': iteration,
-            'components': TortugaObjectList(),
-            'sources': TortugaObjectList(),
-        }, ['name', 'version', 'iteration', 'id'], Kit.ROOT_TAG)
+    STATUS_UNKNOWN = 0
+    STATUS_INSTALLED = 1
+    STATUS_UNINSTALLED = 2
+    STATUS_INVALID = 3
+
+    def __init__(self, name=None, version=None, iteration=None,
+                 status=STATUS_UNKNOWN, statusMessage=None):
+        TortugaObject.__init__(
+            self,
+            {
+                'name': name,
+                'version': version,
+                'iteration': iteration,
+                'components': TortugaObjectList(),
+                'sources': TortugaObjectList(),
+                'status': status,
+                'statusMessage': statusMessage
+            },
+            [
+                'name',
+                'version',
+                'iteration',
+                'id',
+                'status',
+                'statusMessage',
+            ],
+            Kit.ROOT_TAG
+        )
+
+    def getStatus(self) -> int:
+        """
+        Get the current status of the kit.
+
+        :return int: the current status
+
+        """
+        return self.get('status')
+
+    def setStatus(self, status: int):
+        """
+        Sets the status for the kit.
+
+        :param int status: the status
+
+        """
+        self['status'] = status
+
+    def getStatusMessage(self) -> Optional[str]:
+        """
+        Gets the status message for the kit.
+
+        :return str: the status message
+
+        """
+        return self.get('statusMessage')
+
+    def setStatusMessage(self, message: Optional[str]):
+        """
+        Sets the status message for the kit.
+
+        :param str message: the status message to set
+
+        """
+        self['statusMessage'] = message
 
     def setName(self, name):
         """ Set kit name."""
@@ -103,13 +159,17 @@ class Kit(TortugaObject): \
         """ Return .tar.bz2 file for this kit. """
         return 'kit-%s-%s.tar.bz2' % (self.get('name'), self.getDbVersion())
 
-    def getDirName(self):
-        """ Return unpacked directory name for this kit. """
-        return 'kit-%s-%s' % (self.get('name'), self.getDbVersion())
+    def setDirName(self, dirName: str):
+        self['dirName'] = dirName
 
-    def getXmlFileName(self):
-        """ Return xml file for this kit. """
-        return 'kit.xml'
+    def getDirName(self) -> str:
+        """
+        Return unpacked directory name for this kit.
+
+        """
+        default_dir_name = 'kit-{}-{}'.format(self.get('name'),
+                                              self.getDbVersion())
+        return self.get('dirName', default_dir_name)
 
     def setDescription(self, description):
         """ Set kit description. """
@@ -164,8 +224,8 @@ class Kit(TortugaObject): \
     def getDbVersion(self) -> Optional[str]:
         """
         Get version used in db
-        """
 
+        """
         if self.getVersion() and self.getIteration():
             return '%s-%s' % (self.getVersion(), self.getIteration())
 
@@ -206,14 +266,6 @@ class Kit(TortugaObject): \
                 osInfoList.append(c.getOsInfo())
         return osInfoList
 
-    def setKitDir(self, kitDir):
-        """ Set kit directory. """
-        self['kitDir'] = kitDir
-
-    def getKitDir(self):
-        """ Get kit directory. """
-        return self.get('kitDir')
-
     def setSpecFile(self, specFile):
         """ Set spec file. """
         self['specFile'] = specFile
@@ -241,7 +293,7 @@ class Kit(TortugaObject): \
     def getKeys():
         return [
             'name', 'version', 'iteration', 'description', 'id',
-            'isRemovable', 'isOs']
+            'isRemovable', 'isOs', 'status', 'statusMessage', 'dirName']
 
     @classmethod
     def getFromDict(cls, dict_, ignore: Optional[Iterable[str]] = None):

@@ -15,6 +15,7 @@
 from typing import Optional
 
 from tortuga.cli.tortugaCli import TortugaCli
+from tortuga.objects.kit import Kit
 from tortuga.wsapi.kitWsApi import KitWsApi
 
 
@@ -26,11 +27,23 @@ class GetKitListCli(TortugaCli):
     def parseArgs(self, usage: Optional[str] = None):
         self.addOptionGroup('Display Options', '')
 
-        self.addOptionToGroup('Display Options', '--os',
-                              help='Display OS kits only',
-                              action='store_true',
-                              default=False,
-                              dest='osonly')
+        self.addOptionToGroup(
+            'Display Options',
+            '--os',
+            help='Display OS kits only',
+            action='store_true',
+            default=False,
+            dest='osonly'
+        )
+
+        self.addOptionToGroup(
+            'Display Options',
+            '--all',
+            help='Display all kits (including failed installs)',
+            action='store_true',
+            default=False,
+            dest='all'
+        )
 
         super().parseArgs(usage=usage)
 
@@ -39,23 +52,35 @@ class GetKitListCli(TortugaCli):
 Returns the list of kits available in the system.
 """))
 
+        args = self.getArgs()
+
         api = KitWsApi(username=self.getUsername(),
                        password=self.getPassword(),
                        baseurl=self.getUrl(),
                        verify=self._verify)
 
-        kitList = [
-            str(kit) for kit in api.getKitList()
-            if not self.getArgs().osonly or
-            (self.getArgs().osonly and kit.getIsOs())
-        ]
+        kit_list = api.getKitList(installed_only=(not args.all))
+        if args.osonly:
+            kit_list = [kit for kit in kit_list if kit.getIsOs()]
 
-        kitList.sort()
+        kit_list.sort(key=lambda kit: kit.getName())
 
-        if not kitList:
-            return
+        for kit in kit_list:
+            status = ''
+            if args.all:
+                if kit.getStatus() == Kit.STATUS_UNKNOWN:
+                    status = ' (Unknown)'
+                elif kit.getStatus() == Kit.STATUS_INSTALLED:
+                    status = ' (Installed)'
+                elif kit.getStatus() == Kit.STATUS_UNINSTALLED:
+                    status = ' (Not installed)'
+                elif kit.getStatus() == Kit.STATUS_INVALID:
+                    msg = ''
+                    if kit.getStatusMessage():
+                        msg = ': {}'.format(kit.getStatusMessage())
+                    status = ' (Invalid{})'.format(msg)
 
-        print('\n'.join(kitList))
+            print('{}{}'.format(str(kit), status))
 
 
 def main():

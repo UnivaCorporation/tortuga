@@ -59,20 +59,25 @@ class KitController(TortugaController):
         # Must be 'GET'
         return self.getKitEula(name, version)
 
-    def getKit(self, name: str, version: Optional[str], iteration: Optional[str]):
+    def getKit(self, name: str, version: Optional[str],
+               iteration: Optional[str], installed_only: bool = True):
         """
         Return info for the specified kit.
 
         Raises:
             KitNotFound
+
         """
 
         self.getLogger().debug(
             'getKit(): name=[%s], version=[%s], iteration=[%s]' % (
                 name, version, iteration))
 
-        return KitManager().getKit(
-            cherrypy.request.db, name, version=version, iteration=iteration)
+        return KitManager().getKit(cherrypy.request.db,
+                                   name,
+                                   version=version,
+                                   iteration=iteration,
+                                   installed_only=installed_only)
 
     @cherrypy.tools.json_out()
     @cherrypy.tools.json_in()
@@ -107,10 +112,16 @@ class KitController(TortugaController):
             name = kwargs.get('name')
             version = kwargs.get('version')
             iteration = kwargs.get('iteration')
+            all_kits = kwargs.get('all')
+
+            installed_only = True
+            if all_kits and all_kits.lower() in ['1', 'true']:
+                installed_only = False
 
             if cherrypy.request.method == 'DELETE':
                 KitManager().deleteKit(
                     cherrypy.request.db, name, version, iteration)
+
             else:
                 # GET method
                 if name:
@@ -118,11 +129,13 @@ class KitController(TortugaController):
                     kitList = TortugaObjectList(
                         [self.getKit(name,
                                      version=version,
-                                     iteration=iteration)]
+                                     iteration=iteration,
+                                     installed_only=installed_only)]
                     )
                 else:
                     # get all kits
-                    kitList = KitManager().getKitList(cherrypy.request.db)
+                    kitList = KitManager().getKitList(
+                        cherrypy.request.db, installed_only=installed_only)
 
                 response = {'kits': kitList.getCleanDict()}
         except KitNotFound as ex:
