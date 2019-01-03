@@ -29,6 +29,8 @@ class UninstallPuppetModulesAction(KitActionBase):
     def _uninstall_puppet_module(self, module_name):
         """
         Uninstalls a puppet module from the kit puppet_modules directory.
+        Fails silently, as there is no guarantee the module would be
+        installed in the first place.
 
         :param module_name: The name of the puppet module to uninstall.
 
