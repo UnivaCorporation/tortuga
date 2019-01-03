@@ -306,7 +306,7 @@ class SoftwareProfileApi(TortugaApi): \
 
     def enableComponent(self, session: Session, softwareProfileName, kitName,
                         kitVersion,
-                        kitIteration, compName, compVersion=None, sync=True):
+                        kitIteration, compName, compVersion=None):
         try:
             return self._softwareProfileManager.enableComponent(
                 session,
@@ -315,8 +315,7 @@ class SoftwareProfileApi(TortugaApi): \
                 kitVersion,
                 kitIteration,
                 compName,
-                compVersion,
-                sync=sync)
+                compVersion)
         except Exception as ex:
             if not isinstance(ex, TortugaException):
                 self.getLogger().exception(
@@ -329,8 +328,8 @@ class SoftwareProfileApi(TortugaApi): \
             raise
 
     def disableComponent(self, session: Session, softwareProfileName, kitName,
-                         kitVersion, kitIteration, compName, compVersion=None,
-                         sync=True):
+                         kitVersion, kitIteration, compName,
+                         compVersion=None):
         try:
             return self._softwareProfileManager.disableComponent(
                 session,
@@ -339,8 +338,7 @@ class SoftwareProfileApi(TortugaApi): \
                 kitVersion,
                 kitIteration,
                 compName,
-                compVersion,
-                sync=sync)
+                compVersion)
         except TortugaException as ex:
             raise
         except Exception as ex:

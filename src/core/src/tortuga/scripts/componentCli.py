@@ -66,8 +66,7 @@ class ComponentCli(TortugaCli):
 
         self.addOption('--no-sync', dest='sync', action='store_false',
                        default=True,
-                       help=_('Disable Puppet sync after component state'
-                              ' change'))
+                       help=_('ignored (puppet sync disabled by default)'))
 
         self.addOption('args', nargs='*')
 

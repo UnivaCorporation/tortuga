@@ -977,8 +977,7 @@ class TortugaDeployer: \
                 base_kit.getName(),
                 base_kit.getVersion(),
                 base_kit.getIteration(),
-                component.getName(), compVersion=component.getVersion(),
-                sync=False)
+                component.getName(), compVersion=component.getVersion())
 
     def promptForAdminCredentials(self):
         # Get admin username and password for use with web service
