@@ -17,14 +17,11 @@
 import csv
 import logging
 import os.path
-import sys
 import traceback
-from typing import Any, Dict, List, Optional
-
-from sqlalchemy.orm.session import Session
+from typing import Any, Dict, List, Optional, Tuple
 
 import gevent
-from tortuga.addhost.addHostManager import AddHostManager
+from sqlalchemy.orm.session import Session
 from tortuga.config.configManager import ConfigManager
 from tortuga.db.models.hardwareProfile import HardwareProfile
 from tortuga.db.models.network import Network
@@ -65,20 +62,18 @@ class ResourceAdapter(UserDataMixin): \
     """
     settings: Dict[str, BaseSetting] = {}
 
-    __adaptername__ = None
-
     def __init__(self, addHostSession: Optional[str] = None):
-        if not self.__adaptername__:
+        if not hasattr(self, '__adaptername__'):
             raise AttributeError(
                 'Subclasses of ResourceAdapter must have __adaptername__'
                 ' defined')
 
         self._logger = logging.getLogger(
-            'tortuga.resourceAdapter.%s' % (self.__adaptername__))
+            'tortuga.resourceAdapter.%s' % getattr(self, '__adaptername__'))
 
-        self.__installer_public_hostname = None
-        self.__installer_public_ipaddress = None
-        self.__private_dns_zone = None
+        self.__installer_public_hostname: Optional[str] = None
+        self.__installer_public_ipaddress: Optional[str] = None
+        self.__private_dns_zone: Optional[str] = None
 
         # Initialize caches
         self.__addHostApi = None
@@ -227,10 +222,10 @@ class ResourceAdapter(UserDataMixin): \
         # TODO: implement timeout
         gevent.joinall(greenlets)
 
-    def _delete_node(self, node: Node):
+    def _delete_node(self, node: Node) -> None:
         """Must be implemented by child class"""
 
-    def transferNode(self, nodeIdSoftwareProfileTuples,
+    def transferNode(self, nodeIdSoftwareProfileTuples: List[Tuple[Node, str]],
                      newSoftwareProfileName: str):
         """Transfer the given idle node"""
         self.__trace(nodeIdSoftwareProfileTuples, newSoftwareProfileName)
@@ -280,7 +275,7 @@ class ResourceAdapter(UserDataMixin): \
 
         self._logger.debug(
             '-- (pass) %s::%s %s %s' % (
-                self.__adaptername__, funcname, pargs, kargs))
+                getattr(self, '__adaptername__'), funcname, pargs, kargs))
 
     def getLogger(self):
         return self._logger
@@ -391,7 +386,7 @@ class ResourceAdapter(UserDataMixin): \
 
         try:
             db_config = db_handler.get(
-                self.session, self.__adaptername__, profile)
+                self.session, getattr(self, '__adaptername__'), profile)
 
             cfg_list = ResourceAdapterConfigSchema().dump(db_config).data
 
@@ -594,7 +589,8 @@ class ResourceAdapter(UserDataMixin): \
 
         fn = os.path.join(
             self._cm.getKitConfigBase(),
-            '{0}-instance-sizes.csv'.format(self.__adaptername__))
+            '{0}-instance-sizes.csv'.format(getattr(self, '__adaptername__'))
+        )
 
         if not os.path.exists(fn):
             return 1
@@ -680,6 +676,6 @@ class ResourceAdapter(UserDataMixin): \
 
         return ResourceAdapterConfigDbHandler().get(
             session,
-            self.__adaptername__,
-            name if name else 'Default',
+            getattr(self, '__adaptername__'),
+            name if name else DEFAULT_CONFIGURATION_PROFILE_NAME,
         )

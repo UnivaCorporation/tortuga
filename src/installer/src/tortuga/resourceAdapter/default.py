@@ -16,8 +16,9 @@
 
 import configparser
 import os
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
+from sqlalchemy.orm.session import Session
 from tortuga.db.globalParametersDbHandler import GlobalParametersDbHandler
 from tortuga.db.models.hardwareProfile import HardwareProfile
 from tortuga.db.models.node import Node
@@ -107,8 +108,8 @@ class Default(ResourceAdapter):
 
         tortugaSubprocess.executeCommandAndIgnoreFailure(cmd)
 
-    def transferNode(self, nodeIdSoftwareProfileTuples,
-                     newSoftwareProfileName): \
+    def transferNode(self, nodeIdSoftwareProfileTuples: List[Tuple[Node, str]],
+                     newSoftwareProfileName: str): \
             # pylint: disable=unused-argument
         """
         Raises:
@@ -162,9 +163,10 @@ class Default(ResourceAdapter):
         self.hookAction('reset', [node.name for node in nodes],
                         'soft' if bSoftReset else 'hard')
 
-    def __get_node_details(self, addNodesRequest, dbHardwareProfile,
-                           dbSoftwareProfile): \
-            # pylint: disable=no-self-use,unused-argument
+    def __get_node_details(self, addNodesRequest: dict,
+                           dbHardwareProfile: HardwareProfile,
+                           dbSoftwareProfile: SoftwareProfile) \
+            -> Optional[List[dict]]:
         nodeDetails = addNodesRequest['nodeDetails'] \
             if 'nodeDetails' in addNodesRequest else []
 
@@ -295,9 +297,10 @@ class Default(ResourceAdapter):
                 # node does not already exist
                 pass
 
-    def __add_predefined_nodes(self, addNodesRequest: dict, dbSession,
-                               dbHardwareProfile, dbSoftwareProfile,
-                               dns_zone: str = None) -> List[Node]:
+    def __add_predefined_nodes(self, addNodesRequest: dict, dbSession: Session,
+                               dbHardwareProfile: HardwareProfile,
+                               dbSoftwareProfile: SoftwareProfile,
+                               dns_zone: Optional[str] = None) -> List[Node]:
         nodeDetails = addNodesRequest['nodeDetails'] \
             if 'nodeDetails' in addNodesRequest else []
 
