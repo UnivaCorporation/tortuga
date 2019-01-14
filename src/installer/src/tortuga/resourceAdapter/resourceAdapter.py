@@ -24,8 +24,6 @@ import gevent
 from sqlalchemy.orm.session import Session
 from tortuga.config.configManager import ConfigManager
 from tortuga.db.models.hardwareProfile import HardwareProfile
-from tortuga.db.models.network import Network
-from tortuga.db.models.nic import Nic
 from tortuga.db.models.node import Node
 from tortuga.db.models.resourceAdapterConfig import ResourceAdapterConfig
 from tortuga.db.models.softwareProfile import SoftwareProfile
@@ -33,7 +31,7 @@ from tortuga.db.resourceAdapterConfigDbHandler import \
     ResourceAdapterConfigDbHandler
 from tortuga.events.types.node import NodeStateChanged
 from tortuga.exceptions.configurationError import ConfigurationError
-from tortuga.exceptions.nicNotFound import NicNotFound
+
 from tortuga.exceptions.resourceNotFound import ResourceNotFound
 from tortuga.exceptions.unsupportedOperation import UnsupportedOperation
 from tortuga.kit.actions.manager import KitActionsManager
@@ -451,77 +449,6 @@ class ResourceAdapter(UserDataMixin): \
                    dbHardwareProfile: HardwareProfile) -> dict: \
             # pylint: disable=unused-argument
         return {}
-
-    def __findNicForProvisioningNetwork(self, nics: List[Nic],
-                                        prov_network: Network) -> Nic:
-        """
-        TODO: move this elsewhere
-
-        Raises:
-            NicNotFound
-        """
-
-        nics = [nic for nic in nics if nic.network == prov_network]
-
-        if not nics:
-            raise NicNotFound(
-                'Unable to find NIC on provisioning network [%s]' % (
-                    prov_network.address + '/' + prov_network.netmask))
-
-        return nics[0]
-
-    def writeLocalBootConfiguration(self, node: Node,
-                                    hardwareprofile: HardwareProfile,
-                                    softwareprofile: SoftwareProfile):
-        """
-        Raises:
-            NicNotFound
-        """
-
-        if not hardwareprofile.nics:
-            # Hardware profile has no provisioning NICs defined. This
-            # shouldn't happen...
-
-            self.getLogger().debug(
-                'No provisioning nics defined in hardware profile %s' % (
-                    hardwareprofile.name))
-
-            return
-
-        # Determine the provisioning nic for the hardware profile
-        hwProfileProvisioningNic = hardwareprofile.nics[0]
-
-        nic = None
-
-        if hwProfileProvisioningNic.network:
-            # Find the nic attached to the newly added node that is on
-            # the same network as the provisioning nic.
-            nic = self.__findNicForProvisioningNetwork(
-                node.nics, hwProfileProvisioningNic.network)
-
-        if not nic or not nic.mac:
-            self.getLogger().warning(
-                'MAC address not defined for nic (ip=[%s]) on node [%s]' % (
-                    nic.ip, node.name))
-
-            return
-
-        # Set up DHCP/PXE for newly addded node
-        bhm = self.osObject.getOsBootHostManager(self._cm)
-
-        # Write out the PXE file
-        bhm.writePXEFile(
-            self.session, node, hardwareprofile=hardwareprofile,
-            softwareprofile=softwareprofile, localboot=False)
-
-        # Add a DHCP lease
-        bhm.addDhcpLease(node, nic)
-
-    def removeLocalBootConfiguration(self, node: Node) -> None:
-        bhm = self.osObject.getOsBootHostManager(self._cm)
-
-        bhm.rmPXEFile(node)
-        bhm.removeDhcpLease(node)
 
     def _pre_add_host(
             self, name: str, hwprofilename: str, swprofilename: str,

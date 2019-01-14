@@ -14,8 +14,8 @@
 
 import pkgutil
 
-from tortuga.exceptions.resourceNotFound import ResourceNotFound
 import tortuga.resourceAdapter
+from tortuga.exceptions.resourceNotFound import ResourceNotFound
 
 
 def find_resourceadapters():
@@ -61,7 +61,8 @@ def get_resourceadapter_class(adapter_name: str):
 
     """
     for adapter in find_resourceadapters():
-        if adapter.__adaptername__ == adapter_name:
+        if hasattr(adapter, '__adaptername__') and \
+                getattr(adapter, '__adaptername__') == adapter_name:
             return adapter
 
     raise ResourceNotFound(

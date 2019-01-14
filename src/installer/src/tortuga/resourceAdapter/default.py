@@ -23,30 +23,23 @@ from tortuga.db.globalParametersDbHandler import GlobalParametersDbHandler
 from tortuga.db.models.hardwareProfile import HardwareProfile
 from tortuga.db.models.node import Node
 from tortuga.db.models.softwareProfile import SoftwareProfile
-from tortuga.db.nodesDbHandler import NodesDbHandler
 from tortuga.db.softwareProfilesDbHandler import SoftwareProfilesDbHandler
 from tortuga.exceptions.commandFailed import CommandFailed
-from tortuga.exceptions.nodeAlreadyExists import NodeAlreadyExists
-from tortuga.exceptions.nodeNotFound import NodeNotFound
 from tortuga.exceptions.parameterNotFound import ParameterNotFound
 from tortuga.exceptions.unsupportedOperation import UnsupportedOperation
 from tortuga.os_utility import tortugaSubprocess
-from tortuga.resourceAdapter.resourceAdapter import ResourceAdapter
 from tortuga.resourceAdapter.utility import get_provisioning_nics
 from tortuga.resourceAdapterConfiguration import settings as ra_settings
 
+from .pxeBootResourceAdapter import PXEBootResourceAdapter
 
-class Default(ResourceAdapter):
+
+class Default(PXEBootResourceAdapter):
     __adaptername__ = 'default'
 
     settings: Dict[str, ra_settings.BaseSetting] = {
         'boot_host_hook_script': ra_settings.FileSetting()
     }
-
-    def __init__(self, addHostSession: Optional[str] = None) -> None:
-        super().__init__(addHostSession=addHostSession)
-
-        self._bhm = self.osObject.getOsBootHostManager(self._cm)
 
     @property
     def hookScript(self):
@@ -221,81 +214,7 @@ class Default(ResourceAdapter):
 
         return nodes
 
-    def validate_start_arguments(self, addNodesRequest: dict,
-                                 dbHardwareProfile: HardwareProfile,
-                                 dbSoftwareProfile: SoftwareProfile): \
-            # pylint: disable=unused-argument,no-self-use
-        '''
-        :raises CommandFailed:
-        :raises NodeAlreadyExists:
-        '''
 
-        if dbSoftwareProfile is None:
-            raise CommandFailed(
-                "Software profile must be provided when adding nodes"
-                " to this hardware profile")
-
-        if dbHardwareProfile.location != 'local':
-            # Only ensure that required installer components are enabled when
-            # hardware profile is marked as 'local'.
-            return
-
-        # All resource adapters are responsible for doing their own
-        # check for the configuration.  This may change in the
-        # future!
-
-        dbInstallerNode = dbHardwareProfile.nics[0].node \
-            if dbHardwareProfile.nics else \
-            NodesDbHandler().getNode(self.session, self._cm.getInstaller())
-
-        components = [c for c in dbInstallerNode.softwareprofile.components
-                      if c.name == 'dhcpd']
-
-        if not components:
-            raise CommandFailed(
-                'dhcpd component must be enabled on the'
-                ' installer in order to provision local nodes')
-
-        name_expected = dbHardwareProfile.nameFormat == '*'
-
-        nodeDetails = addNodesRequest['nodeDetails'] \
-            if 'nodeDetails' in addNodesRequest and \
-            addNodesRequest['nodeDetails'] else None
-
-        # extract host name from addNodesRequest
-        name = nodeDetails[0]['name'] \
-            if nodeDetails and 'name' in nodeDetails[0] else None
-
-        mac_addr = None
-
-        if nodeDetails and 'nics' in nodeDetails[0]:
-            for nic in nodeDetails[0]['nics']:
-                if 'mac' in nic:
-                    mac_addr = nic['mac']
-                    break
-
-        # check if name is expected in nodeDetails
-        if not nodeDetails and name_expected and not name:
-            raise CommandFailed(
-                'Name and MAC address must be specified for nodes'
-                ' in hardware profile [%s]' % dbHardwareProfile.name
-            )
-
-        if not nodeDetails and not mac_addr:
-            raise CommandFailed(
-                'MAC address must be specified for nodes in'
-                ' hardware profile [%s]' % dbHardwareProfile.name
-            )
-
-        # if host name specified, ensure host does not already exist
-        if name:
-            try:
-                NodesDbHandler().getNode(self.session, name)
-
-                raise NodeAlreadyExists('Node [%s] already exists' % name)
-            except NodeNotFound:
-                # node does not already exist
-                pass
 
     def __add_predefined_nodes(self, addNodesRequest: dict, dbSession: Session,
                                dbHardwareProfile: HardwareProfile,

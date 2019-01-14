@@ -12,35 +12,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from datetime import datetime
 import random
+from typing import List
+
+from tortuga.db.models.network import Network
+from tortuga.db.models.nic import Nic
 from tortuga.exceptions.networkNotFound import NetworkNotFound
 from tortuga.exceptions.nicNotFound import NicNotFound
-
-
-class StopWatch(object):
-    """
-    Time the duration of a block of code.
-    """
-    def __enter__(self):
-        """
-        Called when the `with` block is started.
-
-        :return: StopWatch instance
-        """
-        self._start = datetime.utcnow()
-        return self
-
-    def __exit__(self, exception_type, exception_value, traceback):
-        """
-        Called when the `with` block is terminated.
-
-        :param exception_type: Exception
-        :param exception_value: Exception
-        :param traceback: Traceback
-        :return: None
-        """
-        self.result = datetime.utcnow() - self._start
 
 
 def iter_provisioning_nics(nics):
@@ -110,6 +88,27 @@ def get_hwprofile_provisioning_nic(hardwareprofile):
 
     return get_provisioning_hwprofilenetwork(
         hardwareprofile).hardwareprofile.nics[0]
+
+
+def get_attached_nic(nics: List[Nic], network: Network) -> Nic:
+    """
+    Return Nic attached to Network
+
+    :raises NicNotFound:
+    """
+
+    for nic in nics:
+        if nic.network == network:
+            break
+    else:
+        # not found
+        raise NicNotFound(
+            'Unable to find NIC on provisioning network [%s/%s]'.format(
+                network.address, network.netmask
+            )
+        )
+
+    return nic
 
 
 def get_random_sleep_time(max_sleep_time=10000, sleep_interval=2000,
