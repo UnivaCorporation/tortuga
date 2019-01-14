@@ -45,8 +45,7 @@ class Default(ResourceAdapter):
     def __init__(self, addHostSession: Optional[str] = None) -> None:
         super().__init__(addHostSession=addHostSession)
 
-        self._bhm = \
-            osUtility.getOsObjectFactory().getOsBootHostManager(self._cm)
+        self._bhm = self.osObject.getOsBootHostManager(self._cm)
 
     @property
     def hookScript(self):
