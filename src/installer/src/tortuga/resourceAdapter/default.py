@@ -29,7 +29,7 @@ from tortuga.exceptions.nodeAlreadyExists import NodeAlreadyExists
 from tortuga.exceptions.nodeNotFound import NodeNotFound
 from tortuga.exceptions.parameterNotFound import ParameterNotFound
 from tortuga.exceptions.unsupportedOperation import UnsupportedOperation
-from tortuga.os_utility import osUtility, tortugaSubprocess
+from tortuga.os_utility import tortugaSubprocess
 from tortuga.resourceAdapter.resourceAdapter import ResourceAdapter
 from tortuga.resourceAdapter.utility import get_provisioning_nics
 from tortuga.resourceAdapterConfiguration import settings as ra_settings
