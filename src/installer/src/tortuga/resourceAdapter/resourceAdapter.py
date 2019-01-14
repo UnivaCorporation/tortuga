@@ -185,12 +185,16 @@ class ResourceAdapter(UserDataMixin): \
 
         self.__trace(node)
 
+        return False
+
     def idleActiveNode(self, nodes: List[Node]) -> str:
         """
         Change the given active node to an idle node
         """
 
         self.__trace(nodes)
+
+        return 'Discovered'
 
     def activateIdleNode(self, node: Node, softwareProfileName: str,
                          softwareProfileChanged: bool):
@@ -222,6 +226,9 @@ class ResourceAdapter(UserDataMixin): \
 
         # TODO: implement timeout
         gevent.joinall(greenlets)
+
+    def _delete_node(self, node: Node):
+        """Must be implemented by child class"""
 
     def transferNode(self, nodeIdSoftwareProfileTuples,
                      newSoftwareProfileName: str):
@@ -265,7 +272,7 @@ class ResourceAdapter(UserDataMixin): \
         """Remove a disk from a node"""
         # By default raise unsupported operation
         raise UnsupportedOperation(
-            'Node does not support dynamic disk deletion' % (node))
+            'Node [%s] does not support dynamic disk deletion' % (node))
 
     def __trace(self, *pargs, **kargs) -> None:
         stack = traceback.extract_stack()
