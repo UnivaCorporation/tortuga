@@ -86,11 +86,11 @@ class ResourceAdapter(UserDataMixin): \
         self.__osObject = None
         self.__sanApi = None
 
-        self._cm = cm
+        self._cm: ConfigManager = cm
 
         self._addHostSession = addHostSession
 
-        self.session = None
+        self.session: Optional[Session] = None
 
     @property
     def addHostSession(self):
@@ -207,7 +207,7 @@ class ResourceAdapter(UserDataMixin): \
 
         self.__trace(nodes)
 
-    def _async_delete_nodes(self, nodes):
+    def _async_delete_nodes(self, nodes: List[Node]) -> None:
         """
         Asynchronously delete nodes; calls "ResourceAdapter._delete_node()"
         method for each deleted nodes
@@ -230,7 +230,7 @@ class ResourceAdapter(UserDataMixin): \
 
     def startupNode(self, nodes: List[Node],
                     remainingNodeList: Optional[str] = None,
-                    tmpBootMethod: Optional[str] = 'n'): \
+                    tmpBootMethod: str = 'n'): \
             # pylint: disable=unused-argument
         """
         Start nodes
