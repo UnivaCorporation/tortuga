@@ -35,24 +35,6 @@ from tortuga.resourceAdapter.utility import get_provisioning_nics
 from tortuga.resourceAdapterConfiguration import settings as ra_settings
 
 
-def initialize_nics(installer_provisioning_nic, hardwareprofilenetworks,
-                    discovered_mac) -> List[dict]:
-    # Return list of nic definitions based on hardware profile networks
-    nics = []
-
-    for hardwareprofilenetwork in hardwareprofilenetworks:
-        nic = {}
-
-        if hardwareprofilenetwork.networkId == \
-                installer_provisioning_nic.network.id:
-            # Set the discovered MAC on the provisioning interface
-            nic['mac'] = discovered_mac
-
-        nics.append(nic)
-
-    return nics
-
-
 class Default(ResourceAdapter):
     __adaptername__ = 'default'
 
