@@ -300,6 +300,7 @@ def dbm():
             name='localiron',
             nameFormat='compute-#NN',
             location='local',
+            nics=[installer_nic],
         )
         localiron_hwprofile.resourceadapter = default_adapter
         localiron_hwprofile.mappedsoftwareprofiles = [
@@ -321,6 +322,7 @@ def dbm():
             name='localironalt',
             nameFormat='*',
             location='local',
+            nics=[installer_nic],
         )
         localironalt_hwprofile.resourceadapter = default_adapter
         localironalt_hwprofile.mappedsoftwareprofiles = [
