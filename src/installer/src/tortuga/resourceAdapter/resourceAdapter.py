@@ -452,16 +452,6 @@ class ResourceAdapter(UserDataMixin): \
             self.__sanApi = san.San()
         return self.__sanApi
 
-    def statusMessage(self, msg: str) -> None:
-        if self._addHostSession:
-            AddHostManager().updateStatus(
-                self._addHostSession, msg)
-        else:
-            # Just print out the message...this is a stop gap for resource
-            # adapters running outside of the addHostManager framework
-            sys.stdout.write(msg + '\n')
-            sys.stdout.flush()
-
     def getOptions(self, dbSoftwareProfile: SoftwareProfile,
                    dbHardwareProfile: HardwareProfile) -> dict: \
             # pylint: disable=unused-argument
