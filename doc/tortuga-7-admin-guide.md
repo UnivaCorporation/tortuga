@@ -3,7 +3,7 @@ Tortuga 7.0 Installation and Administration Guide {#tortuga-70-installation-and-
 
 Univa Corporation \<<support@univa.com>\>
 
-January 2019 \-- Version 1.4 \\newpage
+January 2019 \-- Version 1.4
 
 About This Guide
 ----------------
@@ -27,8 +27,6 @@ written consent of Univa Corporation.
 
 All trademarks mentioned within this document are the property of their
 respective owners.
-
-\\newpage
 
 Tortuga Quickstart {\#quickstart}
 ---------------------------------
@@ -182,8 +180,6 @@ the `root` user on the Tortuga installer node.
                 ``` {.shell}
                 yum-config-manager --enable rhui-REGION-rhel-server-rhscl
                 ```
-
-\\newpage
 
 ### Quickstart Installation
 
@@ -678,8 +674,6 @@ the `root` user on the Tortuga installer node.
     cluster. Use `qhost` to display UGE cluster host list. It can take a
     few minutes until load values show up for newly added nodes.
 
-\\newpage
-
 About Tortuga
 -------------
 
@@ -761,8 +755,6 @@ kits from Univa:
     especially when the time and cost associated with traditional
     methods of purchasing and installing new hardware are impractical.
 
-\\newpage
-
 Supporting the Datacenter Lifecycle
 -----------------------------------
 
@@ -781,8 +773,6 @@ another.
 Tortuga obtains resources from clouds to *cloud burst*, virtually
 integrating public and private clouds into a single, unified, secure
 datacenter.
-
-\\newpage
 
 Understanding Tortuga Architecture
 ----------------------------------
@@ -809,8 +799,6 @@ Nodes in Tortuga are managed through the definition of *hardware
 profiles* and *software profiles*. These profiles tell Tortuga how nodes
 should be configured (or even if they should be managed by Tortuga at
 all), and are the building blocks used to manage a cluster.
-
-\\newpage
 
 Detailed Installation Guide
 ---------------------------
@@ -1171,8 +1159,6 @@ as administrators of specific hardware and software profiles. The
 default Tortuga installation has a single administrator. Tortuga users
 can be added, deleted, and passwords changed, after setup is complete.
 
-\\newpage
-
 Tortuga Fundamentals
 --------------------
 
@@ -1191,8 +1177,6 @@ Useful options accepted by all Tortuga commands include:
 -   `-v` \-- print the version of the Tortuga command and exit
 -   `--username USERNAME` \-- Specifies a Tortuga username
 -   `--password PASSWORD` \-- Specifies a Tortuga password
-
-\\newpage
 
 ### Software and Hardware profiles
 
@@ -1592,8 +1576,6 @@ set-profile-mapping --hardware-profile <HWPROFILE> \
 Hardware and software profiles are unmapped using the
 `delete-profile-mapping` command.
 
-\\newpage
-
 ### Kits and Components
 
 #### Kits and Components Overview
@@ -1915,8 +1897,6 @@ Normally this component must be enabled to provision physical nodes. It
 is not necessary to enable this component if the `pdsh` program is
 already in the system `PATH` for every compute node.
 
-\\newpage
-
 ### Users
 
 Although Tortuga must be installed as the `root` user, and Tortuga
@@ -1940,8 +1920,6 @@ The commands `add-admin-to-profile` and `delete-admin-from-profile` set
 the hardware and/or software profiles to which a user has access. Other
 than the main Tortuga administrative user, users should only be granted
 access to the profiles they will use.
-
-\\newpage
 
 ### Configuring Tortuga for provisioning
 
@@ -2223,8 +2201,6 @@ It is unnecessary to set the VLAN options or DHCP/static options in the
 provisioning network when following the configuration actions described
 earlier in this section.
 
-\\newpage
-
 ### Setting up NAT for Tortuga compute nodes
 
 Use the following commands to enable IP forwarding through the Tortuga
@@ -2249,8 +2225,6 @@ provisioning network.
     --state RELATED,ESTABLISHED -j ACCEPT
 /sbin/iptables -A FORWARD -i eth1 -o eth0 -j ACCEPT
 ```
-
-\\newpage
 
 Managing Clusters
 -----------------
@@ -2571,8 +2545,6 @@ get-software-profile-list --tag <key>
 get-hardware-profile-list --tag <key>
 ```
 
-\\newpage
-
 Advanced Topics
 ---------------
 
@@ -2739,8 +2711,6 @@ Use
 to enable this for offline compute nodes in the AWS environment. Other
 resource adapters/cloud providers will require similar configuration.
 
-\\newpage
-
 ### Compute Node Proxy Support
 
 It is possible to define proxy settings for use by compute nodes in
@@ -2811,8 +2781,6 @@ The proxy configuration takes effect immediately. If the setting(s) are
 changed after an existing node deployment, run `schedule-update` to
 trigger a system-wide change, otherwise invoke a Puppet update on each
 affected compute node, as necessary.
-
-\\newpage
 
 ### Managing Operating System Updates
 
@@ -3429,8 +3397,6 @@ For more information, consult the [Language: Relationships and
 Ordering](http://docs.puppet.com/puppet/latest/reference/lang_relationships.html)
 section of the Puppet documentation.
 
-\\newpage
-
 ### Using Custom SSL Certificates
 
 Tortuga uses a self-signed SSL certificate for securing web services.
@@ -3771,8 +3737,6 @@ Tortuga being installed and running:
 -   `/var/log/httpd/*`
 -   `/var/log/mysqld.log`
 
-\\newpage
-
 ### Troubleshooting failed Tortuga installation
 
 There are several reasons why Tortuga may fail to install successfully:
@@ -3874,8 +3838,6 @@ is network connectivity, or lack thereof.
     must \"own\" exclusive access to the DHCP and DNS services on the
     private network it is managing.
 
-\\newpage
-
 Appendix A: Tortuga End-User License Agreement (EULA)
 -----------------------------------------------------
 
@@ -3892,8 +3854,6 @@ distributed under the License is distributed on an \"AS IS\" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
-
-\\newpage
 
 Appendix C: Uninstalling Tortuga {\#appendix\_c}
 ------------------------------------------------
