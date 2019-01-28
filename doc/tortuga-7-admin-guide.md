@@ -1,9 +1,9 @@
-Tortuga 7.0 Installation and Administration Guide {#tortuga-70-installation-and-administration-guide}
+Tortuga 7.0 Installation and Administration Guide
 =================================================
 
-Univa Corporation \<<support@univa.com>\>
+Univa Corporation \<support\@univa.com\>
 
-January 2019 -- Version 1.4
+January 2019 \-- Version 1.4
 
 About This Guide
 ----------------
@@ -16,7 +16,7 @@ For detailed information on any Tortuga command, consult the standard
 manual pages using `man <command>`. Manual pages are automatically
 installed as part of the Tortuga software installation.
 
-For those eager to get started, consult the "Quickstart" section for a
+For those eager to get started, consult the \"Quickstart\" section for a
 quick run-through a sample installation.
 
 © 2008-2018 Univa Corporation. All rights reserved. This manual or parts
@@ -28,8 +28,8 @@ written consent of Univa Corporation.
 All trademarks mentioned within this document are the property of their
 respective owners.
 
-Tortuga Quickstart {\#quickstart}
----------------------------------
+Tortuga Quickstart
+------------------
 
 ### Manual quickstart installation
 
@@ -50,7 +50,7 @@ appropriate cloud provider resource adapter.
 It is *strongly recommended* to read this manual prior to performing the
 steps in this section.
 
-Commands listed in this "Quickstart" section are intended to be run as
+Commands listed in this \"Quickstart\" section are intended to be run as
 the `root` user on the Tortuga installer node.
 
 ### Prerequisites
@@ -82,7 +82,7 @@ the `root` user on the Tortuga installer node.
 
     RHEL/CentOS 7.x is *recommended*
 
-    Tortuga installation has been validated tested on "official" RHEL
+    Tortuga installation has been validated tested on \"official\" RHEL
     and CentOS AMIs on Amazon EC2.
 
     If hosting the Tortuga installer on Amazon Web Services (AWS), refer
@@ -157,10 +157,10 @@ the `root` user on the Tortuga installer node.
             such as the use of externally managed DNS server, require
             the use of an Amazon VPC.
 
-        -   (*optional*) Enable 'optional' repository on RHEL
+        -   (*optional*) Enable \'optional\' repository on RHEL
 
             When installing on Red Hat Enterprise Linux 6 or 7 (RHEL),
-            it is necessary to enable the 'optional' repository to
+            it is necessary to enable the \'optional\' repository to
             satisfy package dependencies.
 
             -   RHEL 6
@@ -296,7 +296,7 @@ the `root` user on the Tortuga installer node.
     If enabling support for provisioning on-premises compute nodes, it
     is also necessary to add a provisioning network interface. Compute
     nodes will be provisioned using this interface to isolate traffic
-    from the 'public' LAN.
+    from the \'public\' LAN.
 
     The argument to the `--nic` option is the network interface
     connected to the provsioning network. The provisioning network must
@@ -465,7 +465,7 @@ the `root` user on the Tortuga installer node.
         provided.
 
         The list of available regions can be obtained from
-        [https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)
+        <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html>
         or from the AWS CLI using `aws ec2 describe-regions`.
 
         **Note:** settings for `ami` and `securitygroup`, and
@@ -529,12 +529,12 @@ the `root` user on the Tortuga installer node.
 
     3.  Map hardware and software profiles
 
-        Because the software profile "execd" was previously created and
-        can be shared between local nodes/virtual machines and EC2-based
-        instances, it is not necessary to create another software
-        profile.
+        Because the software profile \"execd\" was previously created
+        and can be shared between local nodes/virtual machines and
+        EC2-based instances, it is not necessary to create another
+        software profile.
 
-        Map EC2 hardware profile to existing "execd" software profile:
+        Map EC2 hardware profile to existing \"execd\" software profile:
 
         ``` {.shell}
         set-profile-mapping --software-profile execd \
@@ -559,7 +559,7 @@ the `root` user on the Tortuga installer node.
 
         The command `uge-cluster` is used to configure UGE clusters
         under Tortuga. In this example, the UGE cell/cluster is named
-        "default".
+        \"default\".
 
         ``` {.shell}
         uge-cluster create default
@@ -582,7 +582,7 @@ the `root` user on the Tortuga installer node.
         It is recommended to validate the installation of the `qmaster`.
 
         Check the version of UGE kit that was installed, either by
-        looking for the version in the kit's file name or by running
+        looking for the version in the kit\'s file name or by running
 
         ``` {.shell}
         ls -ld /opt/uge-*
@@ -634,7 +634,7 @@ the `root` user on the Tortuga installer node.
 
     6.  Enable `execd` component on software profile(s)
 
-        Enabling the `execd` component will make nodes in the "execd"
+        Enabling the `execd` component will make nodes in the \"execd\"
         software profile automatically part of the UGE cluster.
 
         ``` {.shell}
@@ -677,11 +677,11 @@ the `root` user on the Tortuga installer node.
 About Tortuga
 -------------
 
-In today's datacenter, it is no longer sufficient to simply install and
+In today\'s datacenter, it is no longer sufficient to simply install and
 configure systems, then hand them over to users. Maintenance and
 upgrades require frequent adjustments, hardware advances arrive faster
-than ever, and IT staff are expected to provide users with the "latest
-and greatest" technologies without interrupting their work.
+than ever, and IT staff are expected to provide users with the \"latest
+and greatest\" technologies without interrupting their work.
 
 In recent years, the adoption of *virtualization* and mainstream arrival
 of *cloud computing* have improved datacenter efficiently exponentially.
@@ -717,10 +717,11 @@ to handle complex software configuration management. Nodes can be
 reconfigured on the fly or pre-configured before installation, all
 on-demand.
 
-Software "kits" add the ability for Tortuga to automate almost any kind
-of decision based upon any criteria. Tortuga can reconfigure datacenters
-automatically, making adjustments based on customized metrics, cost, or
-performance. Tortuga can optimize resources as and when needed.
+Software \"kits\" add the ability for Tortuga to automate almost any
+kind of decision based upon any criteria. Tortuga can reconfigure
+datacenters automatically, making adjustments based on customized
+metrics, cost, or performance. Tortuga can optimize resources as and
+when needed.
 
 Tortuga also fulfills the promise of *hybrid clouds* by offering usable
 *cloud bursting*. Unlike manual configurations where users must consider
@@ -730,7 +731,7 @@ There is no need to know about different APIs or access mechanisms.
 
 On top of what it can already do, Tortuga is also an extensible
 platform. It supports new capabilities which are specific to an
-organization's proprietary needs. Since Tortuga is written in
+organization\'s proprietary needs. Since Tortuga is written in
 [Python](http://python.org) and uses
 [Puppet](http://puppet.com "Puppet"), it is easy to create recipes and
 scripts to handle unique datacenter requirements.
@@ -749,8 +750,8 @@ kits from Univa:
     cloud, such as [OpenStack](http://openstack.org "OpenStack").
 -   Integrate with application software and reconfigure systems based on
     cost, current use, or any kind of end-user customized metric.
--   Enable "cloud bursting" to get users' the critical resources needed
-    to complete a time-sensitive project on-time and on-budget,
+-   Enable \"cloud bursting\" to get users\' the critical resources
+    needed to complete a time-sensitive project on-time and on-budget,
     especially when the time and cost associated with traditional
     methods of purchasing and installing new hardware are impractical.
 
@@ -766,7 +767,7 @@ software application stack.
 Tortuga abstracts complex virtualization APIs to *manage virtual
 machines* using a single, consistent interface.
 
-Tortuga performs *reallocation* of "compute" nodes from one task to
+Tortuga performs *reallocation* of \"compute\" nodes from one task to
 another.
 
 Tortuga obtains resources from clouds to *cloud burst*, virtually
@@ -783,15 +784,15 @@ specific users, tasks, or functions.
 
 Clusters in Tortuga are collections of *nodes*. A node is simply a
 representation of a machine, be it a physical computer, a virtual
-machine, or a cloud resource. Nodes can even be 'placeholders' used to
+machine, or a cloud resource. Nodes can even be \'placeholders\' used to
 pre-approve the allocation of cloud resources without actually starting
 them, avoiding usage charges.
 
 Most nodes in Tortuga are called *compute nodes*, regardless of what
 task they are performing. There is also a special node, called the
-*installer node* (also sometimes referred to as the "primary
-installer"), which is the node actually running the Tortuga software. It
-is responsible for managing the cluster, the software applications
+*installer node* (also sometimes referred to as the \"primary
+installer\"), which is the node actually running the Tortuga software.
+It is responsible for managing the cluster, the software applications
 running on nodes, and can also provision nodes.
 
 Nodes in Tortuga are managed through the definition of *hardware
@@ -867,9 +868,9 @@ Tortuga supports the following cloud and virtualization platforms:
 -   VMware vSphere® versions 5.x
 
 Support for hypervisors/virtualization and public clouds is provided
-through the installation of additional software feature "kits".
+through the installation of additional software feature \"kits\".
 
-Resource adapter "kits" are not automatically installed as part of the
+Resource adapter \"kits\" are not automatically installed as part of the
 base Tortuga software and may be installed after the base installation.
 
 Refer to the documentation for the kit for any additional requirements.
@@ -915,14 +916,14 @@ common resolutions include:
     a.b.c.d     hostname.domainname hostname
     ```
 
-2.  Defining the installer's FQDN in `/etc/sysconfig/network` using the
+2.  Defining the installer\'s FQDN in `/etc/sysconfig/network` using the
     directive `HOSTNAME="..."`.
 
     Note: changing this setting requires a system reboot in order for
     the change to take effect.
 
 3.  Configuring the DNS server specified in `/etc/resolv.conf` to
-    resolve the installer's name as a fully-qualified DNS name.
+    resolve the installer\'s name as a fully-qualified DNS name.
 
 4.  Configuring the public DHCP server (if one is used) to issue the
     proper FQDN to the system when it requests its IP address.
@@ -966,19 +967,19 @@ The following ports *must* be open for ingress on the Tortuga installer
 and egress on the Tortuga-managed compute nodes:
 
      Port  Protocol  Description
-  ------- ---------- ----------------------------------------------------------------------------------------------------------------------------
+  ------- ---------- -----------------------------------------------------------------------------------------------------------------------------
        22    tcp     ssh
        53  udp/tcp   DNS
-       67  udp/tcp   DHCP (only req'd for on-premises node provisioning)
-       68  udp/tcp   DHCP (only req'd for on-premises node provisioning)
-      111  udp/tcp   rpcbind (req'd for NFS)
+       67  udp/tcp   DHCP (only req\'d for on-premises node provisioning)
+       68  udp/tcp   DHCP (only req\'d for on-premises node provisioning)
+      111  udp/tcp   rpcbind (req\'d for NFS)
      2049  udp/tcp   NFS
      6444    tcp     Grid Engine qmaster *default*
      6445    tcp     Grid Engine execd *default*
-     8008    tcp     Tortuga "internal" web server
+     8008    tcp     Tortuga \"internal\" web server
      8140    tcp     Puppet server
      8443    tcp     Tortuga web service
-    61614    tcp     [ActiveMQ](http://activemq.apache.org/ "ActiveMQ") (req'd by [MCollective](https://puppet.com/mcollective/ "MCollective"))
+    61614    tcp     [ActiveMQ](http://activemq.apache.org/ "ActiveMQ") (req\'d by [MCollective](https://puppet.com/mcollective/ "MCollective"))
 
 **Note:** it may be necessary to open additional ports depending on
 system configuration and/or applications in use.
@@ -1025,10 +1026,10 @@ repositories. If this command does not list a number of packages,
 including `kernel.x86_64`, the OS package repositories are not
 configured correctly and Tortuga installation will fail.
 
-\[Red Hat Enterprise Linux\]\[\] (RHEL) users must ensure the "optional"
-repository is enabled. Assuming the node has been registered with Red
-Hat Network, this repository can be enabled using `yum-config-manager`
-(from the `yum-utils` package):
+[Red Hat Enterprise Linux](#red-hat-enterprise-linux) (RHEL) users must
+ensure the \"optional\" repository is enabled. Assuming the node has
+been registered with Red Hat Network, this repository can be enabled
+using `yum-config-manager` (from the `yum-utils` package):
 
 RHEL 7 Server:
 
@@ -1056,9 +1057,9 @@ yum-config-manager --enable rhui-REGION-rhel-server-releases-optional
 
 #### SELinux
 
-Tortuga is **not** compatible with SELinux when in "Enforcing" mode.
+Tortuga is **not** compatible with SELinux when in \"Enforcing\" mode.
 
-Please ensure SELinux is in "Permissive" mode or disabled entirely.
+Please ensure SELinux is in \"Permissive\" mode or disabled entirely.
 
 The file `/etc/sysconfig/selinux` contains the configuration for
 SELinux.
@@ -1107,7 +1108,7 @@ The installer accepts a few options, which can be viewed by running
     occurred and the installer now refuses to run.
 
 Installing Tortuga takes several minutes. The actual time required
-depends on the speed of the installer's Internet connection and what
+depends on the speed of the installer\'s Internet connection and what
 dependencies must be installed.
 
 **NOTE:** [EPEL](https://fedoraproject.org/wiki/EPEL "EPEL") and
@@ -1119,7 +1120,7 @@ repositories respond.
 
 #### Running `tortuga-setup`
 
-*NOTE: tortuga-setup **must** be run as the 'root' user*
+*NOTE: tortuga-setup **must** be run as the \'root\' user*
 
 `tortuga-setup` configures Tortuga to run on the installer. Setup times
 are dependent upon system speed, and generally range from 5-15 minutes.
@@ -1141,8 +1142,8 @@ following questions:
     `/opt/tortuga/depot`)
 2.  What administrative username and password should be used?
 
-The 'depot directory' is used by Tortuga to store (mostly package) files
-required by compute nodes provisioned by Tortuga. Multiple YUM
+The \'depot directory\' is used by Tortuga to store (mostly package)
+files required by compute nodes provisioned by Tortuga. Multiple YUM
 repositories will be created in this directory. The disk space required
 depends on the number of operating systems installed for provisioning,
 as well as what optional software kits are added.
@@ -1171,11 +1172,11 @@ Linux `man <command>` syntax.
 
 Useful options accepted by all Tortuga commands include:
 
--   `-h`, `-?`, or `--help` -- display a summary of options supported by
-    the command
--   `-v` -- print the version of the Tortuga command and exit
--   `--username USERNAME` -- Specifies a Tortuga username
--   `--password PASSWORD` -- Specifies a Tortuga password
+-   `-h`, `-?`, or `--help` \-- display a summary of options supported
+    by the command
+-   `-v` \-- print the version of the Tortuga command and exit
+-   `--username USERNAME` \-- Specifies a Tortuga username
+-   `--password PASSWORD` \-- Specifies a Tortuga password
 
 ### Software and Hardware profiles
 
@@ -1194,7 +1195,7 @@ what virtualization or cloud provider might be used.
 Hardware profiles also specify the default operating system kernel.
 Since public cloud providers frequently bundle hardware information with
 a base software image, this allows Tortuga to properly manage them. For
-example, Amazon EC2 specifies an 'AMI' which not only dictates things
+example, Amazon EC2 specifies an \'AMI\' which not only dictates things
 like disk storage, but also a complete image of the root filesystem and
 kernel.
 
@@ -1221,20 +1222,21 @@ nodes.
 
 The following arguments are optional:
 
--   `--name <NAME>` -- The name of the hardware profile. Best kept to a
-    short descriptive name such as "LocalIron" or "Mfg\_model\_500".
--   `--description <DESCRIPTION>` -- A human-readable description of the
-    intended use for the hardware profile. Stored, but not interpreted,
-    by Tortuga. The description may contain spaces, if quoted.
--   `--os <name-version-arch>` -- If provisioning is enabled and
+-   `--name <NAME>` \-- The name of the hardware profile. Best kept to a
+    short descriptive name such as \"LocalIron\" or \"Mfg\_model\_500\".
+-   `--description <DESCRIPTION>` \-- A human-readable description of
+    the intended use for the hardware profile. Stored, but not
+    interpreted, by Tortuga. The description may contain spaces, if
+    quoted.
+-   `--os <name-version-arch>` \-- If provisioning is enabled and
     multiple OS kits are installed, this selects the OS for the profile.
     If unspecified, the OS running on the installer node is used.
--   `--idleSoftwareProfile <PROFILENAME>` -- Used for physical nodes. If
-    a node is idled using the `idle-node` command, it is forced into
+-   `--idleSoftwareProfile <PROFILENAME>` \-- Used for physical nodes.
+    If a node is idled using the `idle-node` command, it is forced into
     this software profile.
 
 Idle profiles are useful when a software profile (see below) includes an
-application with an "expensive" or limited license. When the node is
+application with an \"expensive\" or limited license. When the node is
 idled, the idle profile eliminates the application from the node,
 freeing up the license. This is generally unnecessary for virtual
 machine nodes, which are deleted entirely instead of idled.
@@ -1245,7 +1247,7 @@ how they can be managed (created, deleted, turned on or off, etc) at the
 hardware level.
 
 Virtual machines which will be created and managed outside of Tortuga
-should be treated as physical machines. Tortuga does not 'detect' if a
+should be treated as physical machines. Tortuga does not \'detect\' if a
 node is physical or virtual.
 
 ##### Network Settings
@@ -1263,7 +1265,7 @@ For example, when provisioning VMware vSphere-based compute nodes, if
 the provisioning NIC (that is, the NIC connected to the
 provisioning/management network on the Tortuga installer) has an IP
 address `10.0.0.1` and the provisioning/management network is
-"10.0.0.0/255.255.255.0", the following command-line would be used:
+\"10.0.0.0/255.255.255.0\", the following command-line would be used:
 
 ``` {.shell}
 update-hardware-profile --name PROFILE --add-provisioning-nic 10.0.0.1 \
@@ -1301,7 +1303,7 @@ update-hardware-profile --name Rack2 --name-format rack2-#NN
 ```
 
 Nodes not provisioned and/or managed by Tortuga can be added by setting
-the hardware profile location to be "remote", using the command
+the hardware profile location to be \"remote\", using the command
 `update-hardware-profile --name <NAME> --location remote`. This is
 useful in cases where Tortuga must be aware of, but not necessarily
 manage, a node. For example, this allows the addition of externally
@@ -1339,7 +1341,7 @@ delete-hardware-profile --name Rack2
 
 ##### Software Profiles Overview
 
-A *software profile* describes the software "stack" or configuration
+A *software profile* describes the software \"stack\" or configuration
 (applications + operating system), as well as the disk setup for a
 managed node.
 
@@ -1350,7 +1352,7 @@ Nodes are added to software profiles when they are added to the cluster.
 Unlike the associated hardware profile, the software profile associated
 with a node can be changed at any time. When the software profile of a
 node is changed, the entire node, including the operating system, is
-reinstalled to ensure the software configuration is "clean".
+reinstalled to ensure the software configuration is \"clean\".
 
 The software profile `Installer` is automatically created when Tortuga
 is first installed. This profile is specifically reserved for use by the
@@ -1378,13 +1380,14 @@ Create software profiles using the \`create-software-profile command.
 
 The following arguments are optional:
 
--   `--template <PATH>` -- Full path to JSON software profile template
--   `--name <NAME>` -- The name of the software profile. Best kept to a
-    short descriptive name such as "AppName" or "Engineering\_Dept".
--   `--description <DESCRIPTION>` -- A human-readable description of the
-    intended use for the software profile. Stored, but not interpreted,
-    by Tortuga. The description may contain spaces, if quoted.
--   `--os <name-version-arch>` -- If provisioning is enabled and
+-   `--template <PATH>` \-- Full path to JSON software profile template
+-   `--name <NAME>` \-- The name of the software profile. Best kept to a
+    short descriptive name such as \"AppName\" or \"Engineering\_Dept\".
+-   `--description <DESCRIPTION>` \-- A human-readable description of
+    the intended use for the software profile. Stored, but not
+    interpreted, by Tortuga. The description may contain spaces, if
+    quoted.
+-   `--os <name-version-arch>` \-- If provisioning is enabled and
     multiple OS kits are installed, this selects the default OS for the
     profile. This option requires that the hardware profile used allows
     the software profile to override the OS spec.
@@ -1470,23 +1473,23 @@ removing nodes. This feature is useful for applications where only a
 fixed set of nodes is supported.
 
 The default lock state of a newly created software profile is
-"Unlocked".
+\"Unlocked\".
 
-Set the locked state to "SoftLocked" with the following command:
+Set the locked state to \"SoftLocked\" with the following command:
 
 ``` {.shell}
 update-software-profile --name NAME --soft-locked
 ```
 
-This will "soft lock" the software profile such that nodes cannot be
+This will \"soft lock\" the software profile such that nodes cannot be
 added and/or removed without the use of the `--force` argument specified
 to `add-nodes` or `delete-node`, respectively.
 
-Use `update-software-profile --name NAME --hard-locked` to "hard lock"
+Use `update-software-profile --name NAME --hard-locked` to \"hard lock\"
 the software profile which prevents all `add-nodes` or `delete-node`
 operations, regardless of the usage of the `--force` flag. In order to
 add or delete nodes from a hard locked software profile, it is necessary
-to first revert the lock to "soft locked" or disable it entirely.
+to first revert the lock to \"soft locked\" or disable it entirely.
 
 Clear (or remove) any software profile lock with the following command:
 
@@ -1632,9 +1635,9 @@ install-kit kit-sample-1.0-0.tar.bz2
 
 #### Components
 
-Kits contain one or more *components*. Components are logical "packages"
-providing the Puppet recipes and integration logic needed to use the
-software in the kit.
+Kits contain one or more *components*. Components are logical
+\"packages\" providing the Puppet recipes and integration logic needed
+to use the software in the kit.
 
 For basic kits (ie. resource adapter), a single component may be
 sufficient. More complex kits include multiple components, especially
@@ -1685,7 +1688,7 @@ or using the shortcut:
 get-component-list -p
 ```
 
-To display the components enabled on software profile "Compute":
+To display the components enabled on software profile \"Compute\":
 
 ``` {.shell}
 get-component-list --software-profile Compute
@@ -1701,8 +1704,8 @@ installer:
 enable-component -p base-7.0.3-0 pdsh-7.0.3
 ```
 
-**Hint:** Since it is unlikely to be another component named "pdsh", use
-the command-line shortcut:
+**Hint:** Since it is unlikely to be another component named \"pdsh\",
+use the command-line shortcut:
 
 ``` {.shell}
 enable-component -p pdsh
@@ -1715,14 +1718,14 @@ compute nodes, it is **highly recommended** to reinstall/reprovision
 compute nodes after changing the enabled components.
 
 The `schedule-update` command must be used after components have been
-enabled/disable to synchronize the cluster. See the "Cluster
-Synchronization" section.
+enabled/disable to synchronize the cluster. See the \"Cluster
+Synchronization\" section.
 
 #### Removing Kits
 
 Kits are removed using the `delete-kit` command. A kit may not be
 deleted if any of its components are enabled on a software profile. The
-'base' and 'clonezilla' kits may not be deleted at all.
+\'base\' and \'clonezilla\' kits may not be deleted at all.
 
 ``` {.shell}
 delete-kit --name badkit --version 7.0 --iteration 0
@@ -1751,8 +1754,8 @@ depends on the number of nodes affected, and the scope of the changes.
 
 #### Base Kit
 
-The "base" kit is a special kit which is included automatically when you
-install Tortuga. It contains components to manage built-in Tortuga
+The \"base\" kit is a special kit which is included automatically when
+you install Tortuga. It contains components to manage built-in Tortuga
 features.
 
 ##### Internal use base components
@@ -1769,7 +1772,7 @@ The `dhcpd` component can be enabled only on the `Installer` software
 profile.
 
 If enabled, the installer node will configure and manage a DHCP server
-running on any "provisioning" networks defined in Tortuga.
+running on any \"provisioning\" networks defined in Tortuga.
 
 This component must be enabled to provision *local* (non-cloud) nodes.
 
@@ -1812,8 +1815,8 @@ machines or when *optionally* enabled in resource adapter(s) using the
 `override_dns_domain` resource adapter configuration setting.
 
 On Tortuga 7.0.3 (and later), the `set-private-dns-zone` command-line is
-used to display the current "private" DNS zone by calling it without an
-argument:
+used to display the current \"private\" DNS zone by calling it without
+an argument:
 
 ``` {.shell}
 [root@tortuga ~]# set-private-dns-zone
@@ -1910,8 +1913,8 @@ specified.
 
 The commands `add-admin`, `delete-admin`, `get-admin`, `get-admin-list`,
 and `update-admin` manage Tortuga-specific users. Compute nodes in the
-cluster are accessed "normally" using the standard access method(s) for
-their operating systems.
+cluster are accessed \"normally\" using the standard access method(s)
+for their operating systems.
 
 The commands `add-admin-to-profile` and `delete-admin-from-profile` set
 the hardware and/or software profiles to which a user has access. Other
@@ -1944,12 +1947,12 @@ be managed by the installer node. This network does not require Internet
 access, and may be implemented with a VLAN.
 
 Example 1: The installer has two NICs: `eth0` and `eth1`. The `eth0`
-interface is connected to the 'public' network. The `eth1` interface is
-connected only to the systems in the datacenter as nodes and
+interface is connected to the \'public\' network. The `eth1` interface
+is connected only to the systems in the datacenter as nodes and
 hypervisors, and carries the provisioning network.
 
 Example 2: The installer has a single NIC, `eth0`. The `eth0` interface
-is connected to the 'public' network. An `eth0.10` sub-interface is
+is connected to the \'public\' network. An `eth0.10` sub-interface is
 defined in the OS for use as a tagged VLAN, and the switch port is set
 to allow tagged traffic for VLAN 10. The `eth0` interfaces of the
 systems in the datacenter serving as nodes and hypervisors are connected
@@ -1988,8 +1991,8 @@ specified network interface can also be manually overridden. See
 `add-nic` command usage (`add-nic --help`) for more information.
 
 *Important firewall note:* If a firewall is running on the Tortuga
-installer, please see the section "Firewall Configuration" under
-"Planning for Installation" to verify proper configuration. Incorrect
+installer, please see the section \"Firewall Configuration\" under
+\"Planning for Installation\" to verify proper configuration. Incorrect
 firewall configurations will cause provisioning failures.
 
 #### Multiple Provisioning NICs
@@ -2032,15 +2035,10 @@ Enabling Tortuga Components for Provisioning
 Enable the following base components on the installer for provisioning:
 
 -   `dhcpd`
-
     -   Enables ISC DHCP daemon on provisioning network
-
 -   `dns`
-
     -   Enables DNS services on provisioning network
-
 -   `pdsh` (*optional*)
-
     -   Parallel distributed shell for performing batch operations on
         many nodes
 
@@ -2065,7 +2063,7 @@ the installer configuration.
 
 #### Installing an OS Kit
 
-An OS "kit" is a special kind of software kit. Instead of an archive
+An OS \"kit\" is a special kind of software kit. Instead of an archive
 file, it is installed using the installation CD/DVD of an operating
 system. The only component of an OS kit is the OS itself, and this
 component cannot be enabled or disabled on any profile, and is treated
@@ -2077,11 +2075,11 @@ You *must* install an OS kit in order to provision compute nodes.
 To install an OS kit, use the `install-os-kit` command. This command has
 several special flags:
 
--   `--media` -- specifies the location of the OS media, which should be
-    the location of the installation DVDs for that OS; see below for
+-   `--media` \-- specifies the location of the OS media, which should
+    be the location of the installation DVDs for that OS; see below for
     supported types
--   `--symlinks` -- specifies that symbolic links should be used instead
-    of copying files, to save space
+-   `--symlinks` \-- specifies that symbolic links should be used
+    instead of copying files, to save space
 
 The media accepted includes file directories, such as the mount point of
 a physical DVD or copy of all its files, the name of an ISO file (which
@@ -2095,7 +2093,7 @@ always available after a reboot, so this option should only be used if
 you have a permanent copy of the files on the local system, or you
 automatically mount it upon every reboot. If these files are not present
 when you attempt to provision a node, it will fail and your only
-indication will be at the node's attached terminal screen.
+indication will be at the node\'s attached terminal screen.
 
 The files copied when you install an OS kit are placed into the depot
 directory, selected during installation, defaulting to
@@ -2115,7 +2113,7 @@ install-os-kit --mirror --media http://<CentOS mirror URL>/centos-6.4-x86_64/
 
 If using this method of installing OS media, it is *highly recommended*
 that the URL is for a host on your local network due to performance
-reasons. Specifying a remote URL, for example that of a "true" CentOS
+reasons. Specifying a remote URL, for example that of a \"true\" CentOS
 mirror, will result in much slower compute node provisioning time.
 
 Install OS media from locally mounted media:
@@ -2213,7 +2211,7 @@ echo 1 > /proc/sys/net/ipv4/ip_forward
 ### Enable NAT
 
 In this example, it is assumed `eth0` on the Tortuga installer is
-connected to the "public" network and `eth1` is the private or
+connected to the \"public\" network and `eth1` is the private or
 provisioning network.
 
 ``` {.shell}
@@ -2274,7 +2272,7 @@ add-nodes --hardware-porofile XXXX --software-profile YYYY \
 ```
 
 If a node to be added is *not* on the provisioning network, the hardware
-profile (see the associated section) *must* have it's location set to
+profile (see the associated section) *must* have it\'s location set to
 `remote`, or Tortuga will attempt to reserve an IP address on the
 provisioning network and use it for the node.
 
@@ -2305,7 +2303,7 @@ reboot-node --node <nodespec> --reinstall
 ### Deleting nodes
 
 Nodes are deleted using the `delete-node --node <nodespec>` command. The
-"nodespec" parameter may be a comma-separated list of nodes, and may
+\"nodespec\" parameter may be a comma-separated list of nodes, and may
 include wildcards. The asterisk (\*) wildcard must be quoted to avoid
 shell interpretation, but a percentage sign (%) may be used as an
 alternative without the need for escaping/quoting.
@@ -2317,13 +2315,13 @@ hosting other nodes.
 
 Example:
 
-Delete node named "compute-01":
+Delete node named \"compute-01\":
 
 ``` {.shell}
 delete-node compute-01
 ```
 
-Delete all nodes matching the wildcard "compute\*":
+Delete all nodes matching the wildcard \"compute\*\":
 
 ``` {.shell}
 delete-node "compute*"
@@ -2340,14 +2338,14 @@ check the status of a `delete-node` request.
 **Note:** this is a deprecated feature and is only supported by
 on-premises compute nodes.
 
-An "idle" node is one that is known by Tortuga but is currently
+An \"idle\" node is one that is known by Tortuga but is currently
 inactive. This state may be useful if the software associated with a
 given profile uses an expensive license, and that license must be freed.
 
 Idled nodes are reinstalled/reprovisioned once (re)activated. Copy any
 important data from the local disk before idling.
 
-For example, to idle the node "compute-01.private":
+For example, to idle the node \"compute-01.private\":
 
 ``` {.shell}
 idle-node --node compute-01.private
@@ -2360,7 +2358,7 @@ software profile must be specified as part of the activation sequence
 because the node does not retain a history of previous software profiles
 used.
 
-For example, to reactivate the idle node "compute-01.private" in the
+For example, to reactivate the idle node \"compute-01.private\" in the
 software profile Compute:
 
 ``` {.shell}
@@ -2377,7 +2375,7 @@ typically useful only for Tortuga hybrid cluster installations.
 
 For example, for Amazon EC2-based compute nodes within a Tortuga hybrid
 cluster, idle nodes maintain presence in Tortuga, however have no
-"backing" instance in Amazon EC2.
+\"backing\" instance in Amazon EC2.
 
 Idle/activate on VMware vSphere simply means stopping a virtual machine
 (for idle), and (re)starting that VM (for activate).
@@ -2390,9 +2388,9 @@ The `shutdown-node` command will issue an OS shutdown command via the
 resource adapter.
 
 This is useful for nodes which should no longer be running at all, but
-should remain "known" to the cluster.
+should remain \"known\" to the cluster.
 
-For example, to shutdown the node "vm-01":
+For example, to shutdown the node \"vm-01\":
 
 ``` {.shell}
 shutdown-node --node vm-01
@@ -2428,8 +2426,8 @@ For example, to transfer 1 node:
 transfer-node --count 1 --software-profile <dest software profile>
 ```
 
-**Note:** the "destination" software profile must already have been
-mapped to use the node's hardware profile.
+**Note:** the \"destination\" software profile must already have been
+mapped to use the node\'s hardware profile.
 
 Transfer 6 nodes from source software profile:
 
@@ -2446,15 +2444,45 @@ nodes to transfer, favoring idle and unused nodes when possible.
 The output of `get-node-status` can reveal nodes in Tortuga can exist in
 one of several different states:
 
-  State         Description
-  ------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  Installed     Node is available and ready to use.
-  Provisioned   Node has been added to Tortuga and is in the process of being bootstrapped. Nodes in the 'Provisioned' state should successfully transition to 'Installed' state.
-  Expired       Existing node is being reinstalled. Only nodes that have been idled and (re)activated or reinstalled will ever be in this state.
-  Deleted       Tortuga is in the process of removing this node. The backing instance has been terminated/destroyed and database cleanup will eventually remove the node record entirely.
-  Error         Consult `/var/log/tortugawsd` (or `get-node-requests`) to determine the cause of the node error state.
-  Launching     Tortuga has received and begun processing the add nodes request. This state is typically associated with cloud-backed node instances where there is a delay caused by the cloud platform.
-  Allocated     Tortuga has created node record(s) and is in the process of launching the backing instance.
+  -----------------------------------------------------------------------
+  State                               Description
+  ----------------------------------- -----------------------------------
+  Installed                           Node is available and ready to use.
+
+  Provisioned                         Node has been added to Tortuga and
+                                      is in the process of being
+                                      bootstrapped. Nodes in the
+                                      \'Provisioned\' state should
+                                      successfully transition to
+                                      \'Installed\' state.
+
+  Expired                             Existing node is being reinstalled.
+                                      Only nodes that have been idled and
+                                      (re)activated or reinstalled will
+                                      ever be in this state.
+
+  Deleted                             Tortuga is in the process of
+                                      removing this node. The backing
+                                      instance has been
+                                      terminated/destroyed and database
+                                      cleanup will eventually remove the
+                                      node record entirely.
+
+  Error                               Consult `/var/log/tortugawsd` (or
+                                      `get-node-requests`) to determine
+                                      the cause of the node error state.
+
+  Launching                           Tortuga has received and begun
+                                      processing the add nodes request.
+                                      This state is typically associated
+                                      with cloud-backed node instances
+                                      where there is a delay caused by
+                                      the cloud platform.
+
+  Allocated                           Tortuga has created node record(s)
+                                      and is in the process of launching
+                                      the backing instance.
+  -----------------------------------------------------------------------
 
 ### Resource tagging
 
@@ -2545,7 +2573,7 @@ get-hardware-profile-list --tag <key>
 Advanced Topics
 ---------------
 
-### "Off-line" installation
+### \"Off-line\" installation
 
 The process for installing Tortuga in an environment that is entirely
 off-line is completed in two steps. The first step is to download the
@@ -2559,7 +2587,7 @@ required by the Tortuga installer. This includes `yum.puppetlabs.com`,
 the EPEL repository, and sites redirected from PyPI (the Python Package
 Index).
 
-##### Run `prep-offline-install.sh` script {#run-prep-offline-installsh-script}
+##### Run `prep-offline-install.sh` script
 
 Depending on bandwidth, this will take a few seconds to a few minutes.
 The total dependencies downloaded are approximately 150MB.
@@ -2573,7 +2601,7 @@ the local directory.
 ##### Create tar from artifacts
 
 This step is not necessary, however it makes it easier to move the
-dependencies to the "disconnected' Tortuga server as a single file.
+dependencies to the \"disconnected\' Tortuga server as a single file.
 
 ``` {.shell}
 tar czf tortuga-deps.tar.gz tortuga-deps/
@@ -2586,8 +2614,8 @@ Tortuga is to be installed.
 
 #### Tortuga Installation
 
-The Tortuga installation on the "disconnected" server must reference the
-previously downloaded dependencies.
+The Tortuga installation on the \"disconnected\" server must reference
+the previously downloaded dependencies.
 
 ##### Prerequisites
 
@@ -2640,7 +2668,7 @@ available to the compute nodes.
 
 **Note:** only one of the following mechanisms is required.
 
-##### 1. Locally hosted OS distribution repository {#1-locally-hosted-os-distribution-repository}
+##### 1. Locally hosted OS distribution repository
 
 The following steps will serve the OS distribution repository from the
 Tortuga installer:
@@ -2676,7 +2704,7 @@ Tortuga installer:
         ISO in a common location under the Tortuga internal web server
         accessible to compute nodes.
 
-##### 2. Proxying to an external OS distribution repository {#2-proxying-to-an-external-os-distribution-repository}
+##### 2. Proxying to an external OS distribution repository
 
 Configure Squid (or other proxy) to proxy to an upstream OS repository
 and modify the offline bootstrap script (ie.
@@ -2691,7 +2719,7 @@ The filename of this repository is
 off-line bootstrap script. Modify the value of `baseurl` to point to the
 proxied URL on the Tortuga installer.\`
 
-##### 3. Install OS distribution "kit" using Tortuga {#3-install-os-distribution-kit-using-tortuga}
+##### 3. Install OS distribution \"kit\" using Tortuga
 
 Install the desired OS distribution using `install-os-kit`. This will
 automatically configure the repository on Tortuga compute nodes.
@@ -2749,8 +2777,8 @@ as accessing the Tortuga webservice and internal HTTP server.
 
 #### Example Proxy configuration
 
-For example, to apply these settings to the "Compute" software profile,
-add the proxy configuration to
+For example, to apply these settings to the \"Compute\" software
+profile, add the proxy configuration to
 `/etc/puppetlabs/code/environments/production/data/tortuga-Compute.yaml`.
 
 **Note:** the file name `tortuga-Compute.yaml` is case-sensitive and
@@ -2802,7 +2830,7 @@ For most users, this would be the downloadable DVD OS media for major
 release versions of CentOS.
 
 Between each major release, the CentOS team releases update packages
-available from the 'updates' repository. It is these updated packages
+available from the \'updates\' repository. It is these updated packages
 that present an issue.
 
 As part of the Tortuga installation procedure, the installer downloads
@@ -2810,7 +2838,7 @@ and caches dependent packages later required when provisioning compute
 nodes. This includes packages such as Puppet, MCollective, and their
 dependencies. These packages are subsequently dependent on core OS
 packages (ie. python-devel, ruby, and others). Therein lies the
-"problem"- if the patchlevel of the OS on the installer is different
+\"problem\"- if the patchlevel of the OS on the installer is different
 than that of the OS media, the cached packages will have dependencies on
 OS packages newer than what is available on the OS media.
 
@@ -2832,8 +2860,8 @@ The Tortuga installer is fixed at the patchlevel of the OS media used to
 provision compute nodes.
 
 For example, if the installer is running CentOS 7.4, it stays at CentOS
-7.4 for its lifetime. In other words, the 'updates' repository (defined
-in '/etc/yum.repos.d/CentOS-Base.repo') must be disabled.
+7.4 for its lifetime. In other words, the \'updates\' repository
+(defined in \'/etc/yum.repos.d/CentOS-Base.repo\') must be disabled.
 
 **Note: No patched packages can be installed on the installer prior to
 installation of Tortuga!**
@@ -2869,22 +2897,22 @@ Pros:
 
 Cons:
 
--   compute nodes require access to 'updates' package repository
+-   compute nodes require access to \'updates\' package repository
 
 #### Scenario 3: Manually managed patches
 
 When a compute node is provisioned by Tortuga, it installs the base
-operating system from the OS media as provided by 'install-os-kit'.
-Packages which constitute the Tortuga "base" kit are installed from
-'/opt/tortuga/depot/kits/base/7.0.3-0/noarch'.
+operating system from the OS media as provided by \'install-os-kit\'.
+Packages which constitute the Tortuga \"base\" kit are installed from
+\'/opt/tortuga/depot/kits/base/7.0.3-0/noarch\'.
 
 Updated packages can be dropped into this directory and will be
 automatically available to Tortuga provisioned compute nodes.
 
 **Note: after updating packages in
 `/opt/tortuga/depot/kits/base/7.0.3-0/noarch`, it is required to run
-`createrepo` to update the Tortuga **base** kit YUM repository
-metadata.**
+`createrepo` to update the Tortuga **base\*\* kit YUM repository
+metadata.\*\*
 
 The key packages are `puppet-*`, `mcollective-*`, and the `ruby`
 dependencies.
@@ -2897,7 +2925,7 @@ Cons:
 
 -   manual package dependency management
 
-### Puppet & MCollective {#puppet--mcollective}
+### Puppet & MCollective
 
 Tortuga uses
 [MCollective](https://puppet.com/mcollective/ "MCollective") to trigger
@@ -2907,7 +2935,7 @@ installer node.
 The end-user can manually trigger [Puppet](http://puppet.com "Puppet")
 runs using the MCollective command `mco puppet ...`. For example, the
 following command will trigger a Puppet run on the node
-"`compute-01.private`":
+\"`compute-01.private`\":
 
 ``` {.shell}
 mco puppet runonce -I compute-01.private
@@ -2952,7 +2980,7 @@ Consult the Puppet Labs [MCollective
 documentation](https://docs.puppet.com/mcollective) for further
 information about MCollective and other potential use cases.
 
-### Tortuga Puppet Integration & Extensibility {#tortuga-puppet-integration--extensibility}
+### Tortuga Puppet Integration & Extensibility
 
 #### Puppet-based Configuration Management
 
@@ -2988,8 +3016,8 @@ command as follows:
 puppet module generate --skip-interview mycompany/mymodule
 ```
 
-This generates a Puppet module named "mymodule" in a subdirectory named
-`mymodule` in the current working directory.
+This generates a Puppet module named \"mymodule\" in a subdirectory
+named `mymodule` in the current working directory.
 
 Make modifications to `mymodule/manifests/init.pp` (such as examples
 from below).
@@ -3001,11 +3029,12 @@ as follows:
 puppet module install mymodule/pkg/mycompany-mymodule-0.1.0.tar.gz
 ```
 
-The Puppet module "mymodule" can now be used in the context of Tortuga.
+The Puppet module \"mymodule\" can now be used in the context of
+Tortuga.
 
-**Note:** any modifications to the module "source" code must be compiled
-and installed. If the module already exists, add the `--force` flag to
-the `puppet module install` command-line as follows:
+**Note:** any modifications to the module \"source\" code must be
+compiled and installed. If the module already exists, add the `--force`
+flag to the `puppet module install` command-line as follows:
 
 ``` {.shell}
 puppet module install --force mymodule/pkg/mycompany-mymodule-0.1.0.tar.gz
@@ -3043,20 +3072,20 @@ Tortuga environment, including the Tortuga installer.
 
 Create a YAML file
 `/etc/puppetlabs/code/environments/production/data/tortuga-<NAME>.yaml`,
-where "NAME" is the software profile name where the Puppet
+where \"NAME\" is the software profile name where the Puppet
 module/classes are to be applied. Please note, this filename is case
 sensitive.
 
-For example, to add the module "docker" to the software profile "execd",
-create a file named
+For example, to add the module \"docker\" to the software profile
+\"execd\", create a file named
 `/etc/puppetlabs/code/environments/%{environment}/data/tortuga-execd.yaml`.
 The contents of this standard YAML formatted file would appear as
 follows:
 
 **Note:** this assumes the Puppet module module is previously installed.
 Modify `metadata.json` in your custom Puppet module to add a dependency
-on the "docker" module to have it automatically installed when
-"mymodule" is installed.
+on the \"docker\" module to have it automatically installed when
+\"mymodule\" is installed.
 
 ``` {.yaml}
 ---
@@ -3076,15 +3105,15 @@ classes:
   - mymodule
 ```
 
-`mymodule` would only apply to nodes in the software profile "execd".
+`mymodule` would only apply to nodes in the software profile \"execd\".
 
 #### Simple Puppet Recipes
 
 The examples below are simplistic in nature, however having many Puppet
 type references configuring many applications and/or configuration files
 or users/groups will result in a large amount of code. Refer to the
-Puppet "[Language:
-Basics](https://docs.puppet.com/puppet/latest/lang_summary.html)" guide
+Puppet \"[Language:
+Basics](https://docs.puppet.com/puppet/latest/lang_summary.html)\" guide
 for further information on creating Puppet classes, organizing Puppet
 files/modules/classes, and general tips on coding for Puppet in an
 efficient and maintainable manner.
@@ -3269,8 +3298,8 @@ using the Puppet `exec` type.
 
 Scripts and commands are called using the Puppet `exec` resource. A key
 point here is that an `exec` will be called every time Puppet runs. This
-can make it sometimes necessary to use "marker" files or check for the
-existence of other files/directories to ensure the script isn't run
+can make it sometimes necessary to use \"marker\" files or check for the
+existence of other files/directories to ensure the script isn\'t run
 multiple times. Tortuga will run Puppet on all compute nodes for each
 cluster to maintain coherency.
 
@@ -3345,7 +3374,7 @@ Forge](https://forge.puppet.com/ "Puppet Forge") as follows:
 puppet module install <modulename>
 ```
 
-For example, to install the most popular "docker" module:
+For example, to install the most popular \"docker\" module:
 
 ``` {.shell}
 puppet module install garethr/docker
@@ -3384,10 +3413,10 @@ class mymodule {
 ```
 
 In the above example, the `require tortuga::packages` line would ensure
-the Tortuga "tortuga::packages" class is "called" prior to the package
-`vim-enhanced` is installed. In this particular instance, the Puppet
-class "tortuga::packages" performs the initial configuration of YUM
-package repositories on compute nodes.
+the Tortuga \"tortuga::packages\" class is \"called\" prior to the
+package `vim-enhanced` is installed. In this particular instance, the
+Puppet class \"tortuga::packages\" performs the initial configuration of
+YUM package repositories on compute nodes.
 
 For more information, consult the [Language: Relationships and
 Ordering](http://docs.puppet.com/puppet/latest/reference/lang_relationships.html)
@@ -3460,7 +3489,7 @@ systemctl restart apache
 Resource Adapters
 -----------------
 
-Resource adapters are the "connectors" between Tortuga and
+Resource adapters are the \"connectors\" between Tortuga and
 virtualization and cloud platforms.
 
 ### Resource adapter configuration profiles
@@ -3471,7 +3500,7 @@ operating system image, networking configuration, etc.
 
 Tortuga supports multiple resource adapter configuration profiles to
 allow custom tailored cloud provider configuration per groups of nodes.
-The "Default" resource adapter configuration profile would usually
+The \"Default\" resource adapter configuration profile would usually
 contain access credentials and default configuration. Resource adapter
 configuration profiles can be created that only override or add specific
 settings to eliminate the need for duplicating common settings.
@@ -3488,8 +3517,8 @@ end-user independently.
 
 #### Creating a resource adapter configuration profile
 
-Create a resource adapter configuration profile named "example" for the
-"AWS" resource adapter:
+Create a resource adapter configuration profile named \"example\" for
+the \"AWS\" resource adapter:
 
 ``` {.shell}
 adapter-mgmt create --resource-adapter AWS --profile example \
@@ -3500,7 +3529,7 @@ adapter-mgmt create --resource-adapter AWS --profile example \
 `--resource-adapter NAME` and `--profile NAME` arguments, respectively.
 
 This command creates a resource adapter configuration profile named
-"example" with one setting (*key=value*).
+\"example\" with one setting (*key=value*).
 
 Using the `-A example` option when running `add-nodes` would instruct
 Tortuga to obtain resource adapter configuration from this profile.
@@ -3555,7 +3584,7 @@ profiles for all sections listed in the adapter configuration file.
 #### List all resource adapter configuration profiles
 
 For example, to list all resource adapter configuration profiles for the
-"AWS" resource adapter, use the following command-line:
+\"AWS\" resource adapter, use the following command-line:
 
 ``` {.shell}
 adapter-mgmt list --resource-adapter AWS
@@ -3570,7 +3599,7 @@ profile:
 adapter-mgmt show --resource-adapter AWS --profile default
 ```
 
-All "secret" information (ie. AWS access/secret keys, passwords, etc.)
+All \"secret\" information (ie. AWS access/secret keys, passwords, etc.)
 will be hidden from the output of `adapter-mgmt show` by default. To
 display *all* information, add the `--all` argument. For example:
 
@@ -3580,8 +3609,8 @@ adapter-mgmt show --all --resource-adapter AWS --profile default
 
 #### Deleting resource adapter configuration profiles
 
-Delete the resource adapter configuration profile "example" from the
-"AWS" resource adapter:
+Delete the resource adapter configuration profile \"example\" from the
+\"AWS\" resource adapter:
 
 ``` {.shell}
 adapter-mgmt delete --resource-adapter AWS --profile example
@@ -3602,7 +3631,7 @@ If the option `-A <profilename>` is provided, the specified resource
 adapter configuration profile is used. If this profile does not exist,
 an error will be displayed. If the profile specified does not contain
 the full set of resource adapter configuration settings (ie.
-credentials), the system will automatically use the "missing" values
+credentials), the system will automatically use the \"missing\" values
 from the `default` resource adapter configuration profile.
 
 If the default resource adapter configuration profile is not set (as
@@ -3628,7 +3657,7 @@ through the standard Tortuga logging mechanism. An example of this is
 network traffic blocked by a firewall or misconfiguration in no network
 connectivity, and others.
 
-When such symptoms of "total failure" occur (i.e. nothing is working),
+When such symptoms of \"total failure\" occur (i.e. nothing is working),
 it is necessary to resort to primitive TCP/IP debugging procedures to
 ensure basic connectivity.
 
@@ -3646,8 +3675,8 @@ will appear in brackets before the log message.
 
 ### Installation and setup logging
 
-There are several "stages" to a Tortuga installation. Each of these
-installation and setup "stages" generates and/or updates log files.
+There are several \"stages\" to a Tortuga installation. Each of these
+installation and setup \"stages\" generates and/or updates log files.
 
 The first stage is `install-tortuga.sh`, which is run after unarchiving
 the distribution tarball. This operation creates and updates the log
@@ -3705,8 +3734,8 @@ The current Tortuga distribution has DEBUG level logging enabled by
 default. This causes additional logging, which can be useful during
 initial installation and setup.
 
-Note: changing to "trace" log level will result in much more logging and
-may hinder Tortuga performance because of API level logging.
+Note: changing to \"trace\" log level will result in much more logging
+and may hinder Tortuga performance because of API level logging.
 
 #### Comprehensive List of Log Files
 
@@ -3764,7 +3793,7 @@ There are several reasons why Tortuga may fail to install successfully:
     disable proxies, and *should* adhere to any system-wide proxy
     settings.
 
-    Please contact <support@univa.com> for further support when
+    Please contact support\@univa.com for further support when
     installing Tortuga in an environment where Internet access is
     unavailable.
 
@@ -3831,7 +3860,7 @@ is network connectivity, or lack thereof.
     address that is not the same as that assigned by Tortuga.
 
     Tortuga **cannot** function correctly in such an environment and
-    must "own" exclusive access to the DHCP and DNS services on the
+    must \"own\" exclusive access to the DHCP and DNS services on the
     private network it is managing.
 
 Appendix A: Tortuga End-User License Agreement (EULA)
@@ -3839,14 +3868,14 @@ Appendix A: Tortuga End-User License Agreement (EULA)
 
 Copyright 2008-2018 Univa Corporation
 
-Licensed under the Apache License, Version 2.0 (the "License"); you may
-not use this file except in compliance with the License. You may obtain
-a copy of the License at
+Licensed under the Apache License, Version 2.0 (the \"License\"); you
+may not use this file except in compliance with the License. You may
+obtain a copy of the License at
 
-[http://www.apache.org/licenses/LICENSE-2.0](http://www.apache.org/licenses/LICENSE-2.0)
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
+distributed under the License is distributed on an \"AS IS\" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
