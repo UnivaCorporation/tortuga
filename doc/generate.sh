@@ -2,7 +2,7 @@
 
 # generate Github formatted doc
 cat doc/header.md doc/tortuga-7-admin-guide.md.raw | \
-    sed "/\\\\newpage/d" | pandoc -f markdown+smart \
+    sed "/\\\\newpage/d" | pandoc -f gfm+smart \
     -o doc/tortuga-7-admin-guide.md
 
 

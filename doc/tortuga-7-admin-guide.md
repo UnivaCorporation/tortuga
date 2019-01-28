@@ -1,7 +1,7 @@
-Tortuga 7.0 Installation and Administration Guide
+Tortuga 7.0 Installation and Administration Guide {#tortuga-70-installation-and-administration-guide}
 =================================================
 
-Univa Corporation \<support\@univa.com\>
+Univa Corporation \<<support@univa.com>\>
 
 January 2019 -- Version 1.4
 
@@ -28,8 +28,8 @@ written consent of Univa Corporation.
 All trademarks mentioned within this document are the property of their
 respective owners.
 
-Tortuga Quickstart {#quickstart}
-------------------
+Tortuga Quickstart {\#quickstart}
+---------------------------------
 
 ### Manual quickstart installation
 
@@ -465,7 +465,7 @@ the `root` user on the Tortuga installer node.
         provided.
 
         The list of available regions can be obtained from
-        <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html>
+        [https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)
         or from the AWS CLI using `aws ec2 describe-regions`.
 
         **Note:** settings for `ami` and `securitygroup`, and
@@ -939,7 +939,7 @@ requires Internet access. Additional software kits may require Internet
 access during their installation and configuration to resolve
 dependencies, however.
 
-#### Firewall Configuration {#firewall}
+#### Firewall Configuration {\#firewall}
 
 It is recommended that any system-level firewall be disabled on both the
 Tortuga installer and compute nodes during the initial installation.
@@ -1025,10 +1025,10 @@ repositories. If this command does not list a number of packages,
 including `kernel.x86_64`, the OS package repositories are not
 configured correctly and Tortuga installation will fail.
 
-[Red Hat Enterprise Linux](#red-hat-enterprise-linux) (RHEL) users must
-ensure the "optional" repository is enabled. Assuming the node has been
-registered with Red Hat Network, this repository can be enabled using
-`yum-config-manager` (from the `yum-utils` package):
+\[Red Hat Enterprise Linux\]\[\] (RHEL) users must ensure the "optional"
+repository is enabled. Assuming the node has been registered with Red
+Hat Network, this repository can be enabled using `yum-config-manager`
+(from the `yum-utils` package):
 
 RHEL 7 Server:
 
@@ -2032,10 +2032,15 @@ Enabling Tortuga Components for Provisioning
 Enable the following base components on the installer for provisioning:
 
 -   `dhcpd`
+
     -   Enables ISC DHCP daemon on provisioning network
+
 -   `dns`
+
     -   Enables DNS services on provisioning network
+
 -   `pdsh` (*optional*)
+
     -   Parallel distributed shell for performing batch operations on
         many nodes
 
@@ -2318,7 +2323,7 @@ Delete node named "compute-01":
 delete-node compute-01
 ```
 
-Delete all nodes matching the wildcard \"compute\*\":
+Delete all nodes matching the wildcard "compute\*":
 
 ``` {.shell}
 delete-node "compute*"
@@ -2441,45 +2446,15 @@ nodes to transfer, favoring idle and unused nodes when possible.
 The output of `get-node-status` can reveal nodes in Tortuga can exist in
 one of several different states:
 
-  -----------------------------------------------------------------------
-  State                               Description
-  ----------------------------------- -----------------------------------
-  Installed                           Node is available and ready to use.
-
-  Provisioned                         Node has been added to Tortuga and
-                                      is in the process of being
-                                      bootstrapped. Nodes in the
-                                      'Provisioned' state should
-                                      successfully transition to
-                                      'Installed' state.
-
-  Expired                             Existing node is being reinstalled.
-                                      Only nodes that have been idled and
-                                      (re)activated or reinstalled will
-                                      ever be in this state.
-
-  Deleted                             Tortuga is in the process of
-                                      removing this node. The backing
-                                      instance has been
-                                      terminated/destroyed and database
-                                      cleanup will eventually remove the
-                                      node record entirely.
-
-  Error                               Consult `/var/log/tortugawsd` (or
-                                      `get-node-requests`) to determine
-                                      the cause of the node error state.
-
-  Launching                           Tortuga has received and begun
-                                      processing the add nodes request.
-                                      This state is typically associated
-                                      with cloud-backed node instances
-                                      where there is a delay caused by
-                                      the cloud platform.
-
-  Allocated                           Tortuga has created node record(s)
-                                      and is in the process of launching
-                                      the backing instance.
-  -----------------------------------------------------------------------
+  State         Description
+  ------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Installed     Node is available and ready to use.
+  Provisioned   Node has been added to Tortuga and is in the process of being bootstrapped. Nodes in the 'Provisioned' state should successfully transition to 'Installed' state.
+  Expired       Existing node is being reinstalled. Only nodes that have been idled and (re)activated or reinstalled will ever be in this state.
+  Deleted       Tortuga is in the process of removing this node. The backing instance has been terminated/destroyed and database cleanup will eventually remove the node record entirely.
+  Error         Consult `/var/log/tortugawsd` (or `get-node-requests`) to determine the cause of the node error state.
+  Launching     Tortuga has received and begun processing the add nodes request. This state is typically associated with cloud-backed node instances where there is a delay caused by the cloud platform.
+  Allocated     Tortuga has created node record(s) and is in the process of launching the backing instance.
 
 ### Resource tagging
 
@@ -2584,7 +2559,7 @@ required by the Tortuga installer. This includes `yum.puppetlabs.com`,
 the EPEL repository, and sites redirected from PyPI (the Python Package
 Index).
 
-##### Run `prep-offline-install.sh` script
+##### Run `prep-offline-install.sh` script {#run-prep-offline-installsh-script}
 
 Depending on bandwidth, this will take a few seconds to a few minutes.
 The total dependencies downloaded are approximately 150MB.
@@ -2598,7 +2573,7 @@ the local directory.
 ##### Create tar from artifacts
 
 This step is not necessary, however it makes it easier to move the
-dependencies to the \"disconnected' Tortuga server as a single file.
+dependencies to the "disconnected' Tortuga server as a single file.
 
 ``` {.shell}
 tar czf tortuga-deps.tar.gz tortuga-deps/
@@ -2665,7 +2640,7 @@ available to the compute nodes.
 
 **Note:** only one of the following mechanisms is required.
 
-##### 1. Locally hosted OS distribution repository
+##### 1. Locally hosted OS distribution repository {#1-locally-hosted-os-distribution-repository}
 
 The following steps will serve the OS distribution repository from the
 Tortuga installer:
@@ -2701,7 +2676,7 @@ Tortuga installer:
         ISO in a common location under the Tortuga internal web server
         accessible to compute nodes.
 
-##### 2. Proxying to an external OS distribution repository
+##### 2. Proxying to an external OS distribution repository {#2-proxying-to-an-external-os-distribution-repository}
 
 Configure Squid (or other proxy) to proxy to an upstream OS repository
 and modify the offline bootstrap script (ie.
@@ -2716,7 +2691,7 @@ The filename of this repository is
 off-line bootstrap script. Modify the value of `baseurl` to point to the
 proxied URL on the Tortuga installer.\`
 
-##### 3. Install OS distribution "kit" using Tortuga
+##### 3. Install OS distribution "kit" using Tortuga {#3-install-os-distribution-kit-using-tortuga}
 
 Install the desired OS distribution using `install-os-kit`. This will
 automatically configure the repository on Tortuga compute nodes.
@@ -2908,8 +2883,8 @@ automatically available to Tortuga provisioned compute nodes.
 
 **Note: after updating packages in
 `/opt/tortuga/depot/kits/base/7.0.3-0/noarch`, it is required to run
-`createrepo` to update the Tortuga **base\*\* kit YUM repository
-metadata.\*\*
+`createrepo` to update the Tortuga **base** kit YUM repository
+metadata.**
 
 The key packages are `puppet-*`, `mcollective-*`, and the `ruby`
 dependencies.
@@ -2922,7 +2897,7 @@ Cons:
 
 -   manual package dependency management
 
-### Puppet & MCollective
+### Puppet & MCollective {#puppet--mcollective}
 
 Tortuga uses
 [MCollective](https://puppet.com/mcollective/ "MCollective") to trigger
@@ -2977,7 +2952,7 @@ Consult the Puppet Labs [MCollective
 documentation](https://docs.puppet.com/mcollective) for further
 information about MCollective and other potential use cases.
 
-### Tortuga Puppet Integration & Extensibility
+### Tortuga Puppet Integration & Extensibility {#tortuga-puppet-integration--extensibility}
 
 #### Puppet-based Configuration Management
 
@@ -3653,7 +3628,7 @@ through the standard Tortuga logging mechanism. An example of this is
 network traffic blocked by a firewall or misconfiguration in no network
 connectivity, and others.
 
-When such symptoms of "total failure" occur (i.e. nothing is working),
+When such symptoms of "total failure" occur (i.e. nothing is working),
 it is necessary to resort to primitive TCP/IP debugging procedures to
 ensure basic connectivity.
 
@@ -3789,7 +3764,7 @@ There are several reasons why Tortuga may fail to install successfully:
     disable proxies, and *should* adhere to any system-wide proxy
     settings.
 
-    Please contact support\@univa.com for further support when
+    Please contact <support@univa.com> for further support when
     installing Tortuga in an environment where Internet access is
     unavailable.
 
@@ -3868,7 +3843,7 @@ Licensed under the Apache License, Version 2.0 (the "License"); you may
 not use this file except in compliance with the License. You may obtain
 a copy of the License at
 
-http://www.apache.org/licenses/LICENSE-2.0
+[http://www.apache.org/licenses/LICENSE-2.0](http://www.apache.org/licenses/LICENSE-2.0)
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -3876,8 +3851,8 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-Appendix C: Uninstalling Tortuga {#appendix_c}
---------------------------------
+Appendix C: Uninstalling Tortuga {\#appendix\_c}
+------------------------------------------------
 
 Tortuga itself is contained within the `/opt/tortuga` directory, however
 there are configuration and support files elsewhere within the
