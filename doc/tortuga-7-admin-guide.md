@@ -86,8 +86,8 @@ the `root` user on the Tortuga installer node.
     and CentOS AMIs on Amazon EC2.
 
     If hosting the Tortuga installer on Amazon Web Services (AWS), refer
-    to [Tortuga AWS Identity & Access Management (IAM) role policy
-    requirements](#iam_policy).
+    to Tortuga AWS Identity & Access Management (IAM) role policy
+    requirements.
 
 -   Disable SELinux
 
@@ -202,9 +202,9 @@ the `root` user on the Tortuga installer node.
 
     **Note:** if attempting to install Tortuga on a server where Tortuga
     (any version) has been previously installed, please refer to
-    [Appendix C: Uninstalling Tortuga](#appendix_c) before proceeding!
-    It is *strongly recommended* to install Tortuga on a fresh
-    installation of RHEL/CentOS.
+    [Appendix C: Uninstalling Tortuga](#appendix-c-uninstalling-tortuga)
+    before proceeding! It is *strongly recommended* to install Tortuga
+    on a fresh installation of RHEL/CentOS.
 
     The base installation of Tortuga is performed in two steps. The
     first step performed by the `install-tortuga.sh` script creates the
@@ -477,7 +477,8 @@ the `root` user on the Tortuga installer node.
         security group must allow unrestricted access to all instances
         within the same security group (ie. installer and compute
         instances. Alternatively, specific ports may be opened as
-        documented in [Firewall Configuration](#firewall) below.
+        documented in [Firewall Configuration](#firewall-configuration)
+        below.
 
         Use one of the following values for `user_data_script_template`:
 
@@ -940,7 +941,7 @@ requires Internet access. Additional software kits may require Internet
 access during their installation and configuration to resolve
 dependencies, however.
 
-#### Firewall Configuration {\#firewall}
+#### Firewall Configuration
 
 It is recommended that any system-level firewall be disabled on both the
 Tortuga installer and compute nodes during the initial installation.
@@ -3880,8 +3881,8 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-Appendix C: Uninstalling Tortuga {\#appendix\_c}
-------------------------------------------------
+Appendix C: Uninstalling Tortuga
+--------------------------------
 
 Tortuga itself is contained within the `/opt/tortuga` directory, however
 there are configuration and support files elsewhere within the
