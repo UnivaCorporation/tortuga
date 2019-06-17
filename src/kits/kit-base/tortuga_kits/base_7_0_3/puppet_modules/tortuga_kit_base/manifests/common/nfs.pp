@@ -1,4 +1,4 @@
-# Copyright 2008-2018 Univa Corporation
+# Copyright 2008-2019 Univa Corporation
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -16,9 +16,10 @@
 class tortuga_kit_base::common::nfs {
   contain tortuga_kit_base::common::nfs::package
   contain tortuga_kit_base::common::nfs::service
+  contain tortuga_kit_base::common::nfs::mountd
 
-  if $::osfamily == 'RedHat' {
-    if versioncmp($::operatingsystemmajrelease, '7') < 0 {
+  if $facts['os']['family'] == 'RedHat' {
+    if versioncmp($facts['os']['release']['major'], '7') < 0 {
       $svcname = 'nfs'
     } else {
       $svcname = 'nfs-server'
@@ -31,7 +32,7 @@ class tortuga_kit_base::common::nfs {
 class tortuga_kit_base::common::nfs::package {
   require tortuga::packages
 
-  $pkgname = $::osfamily ? {
+  $pkgname = $facts['os']['family'] ? {
     'RedHat' => 'nfs-utils',
     'Debian' => 'nfs-common',
     default  => undef,
@@ -47,10 +48,31 @@ class tortuga_kit_base::common::nfs::service {
 
   # sysvinit will not automatically start 'rpcbind' service if not already
   # running (systemd will)
-  if $::osfamily == 'RedHat' and versioncmp($::operatingsystemmajrelease, '7') < 0 {
+  if $facts['os']['family'] == 'RedHat' and versioncmp($facts['os']['release']['major'], '7') < 0 {
     service { 'rpcbind':
       ensure => running,
       enable => true,
+    }
+  }
+}
+
+class tortuga_kit_base::common::nfs::mountd(
+  Optional[Stdlib::Port] $port = undef) {
+
+  $config_file = $facts['os']['family'] ? {
+    'RedHat' => '/etc/sysconfig/nfs',
+    'Debian' => '/etc/default/nfs-kernel-server',
+    default  => undef,
+  }
+
+  # the method on Debian families requires appending to an existing string
+  # make choice to only support RedHat and derivatives for now
+  if $port =~ NotUndef and $facts['os']['family'] == 'RedHat' {
+    file_line { 'static port for rpc.mountd':
+      path   => $config_file,
+      line   => "MOUNTD_PORT=${port}",
+      match  => '^#?MOUNTD_PORT=',
+      notify => Service[$tortuga_kit_base::common::nfs::svcname],
     }
   }
 }
