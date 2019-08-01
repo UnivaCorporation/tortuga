@@ -21,7 +21,9 @@ from tortuga.exceptions.invalidArgument import InvalidArgument
 from tortuga.exceptions.nodeNotFound import NodeNotFound
 from tortuga.exceptions.operationFailed import OperationFailed
 from tortuga.node.task import enqueue_delete_hosts_request
+from tortuga.objects.Node import Node
 from tortuga.objects.tortugaObject import TortugaObjectList
+from tortuga.node.nodeManager import NodeManager
 from tortuga.schema import NodeSchema
 from tortuga.utility.helper import str2bool
 from tortuga.web_service.auth.decorators import authentication_required
@@ -67,6 +69,12 @@ class NodeController(TortugaController):
             'method': ['GET']
         },
         {
+            'name': 'updateNode',
+            'path': '/v1/nodes/:(node_id)',
+            'action': 'updateNode',
+            'method': ['PUT'],
+        },
+        {
             'name': 'startupNode',
             'path': '/v1/nodes/:nodeName/startup/:(nodeString)'
                     '/boot/:(bootMethod)',
@@ -104,6 +112,11 @@ class NodeController(TortugaController):
             'method': ['GET']
         },
     ]
+
+    def __init__(self, app: Application) -> None:
+        super().__init__(app)
+
+        self._nodeManager = NodeManager()
 
     @cherrypy.tools.json_out()
     @authentication_required()
@@ -178,6 +191,35 @@ class NodeController(TortugaController):
         except Exception as ex:  # pylint: disable=broad-except
             self._logger.exception('node WS API getNodeById() failed')
             self.handleException(ex)
+            response = self.errorResponse(str(ex))
+
+        return self.formatResponse(response)
+
+    @authentication_required()
+    @cherrypy.tools.json_out()
+    @cherrypy.tools.json_in()
+    def updateNode(self, node_id):
+        '''
+        Handle put to nodes/:(node_id)
+        '''
+
+        response = None
+
+        try:
+            postdata = cherrypy.request.json
+
+            node = Node.getFromDict(postdata)
+
+            # Make sure the id is synced
+            node.setId(node_id)
+
+            self._nodeManager.updateNode(cherrypy.request.db, node)
+        except Exception as ex:
+            self._logger.exception(
+                'node WS API updateNode() failed')
+
+            self.handleException(ex)
+
             response = self.errorResponse(str(ex))
 
         return self.formatResponse(response)
