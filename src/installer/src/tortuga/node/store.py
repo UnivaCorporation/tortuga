@@ -24,7 +24,7 @@ from tortuga.events.types.node import NodeStateChanged, NodeTagsChanged
 from tortuga.objectstore.base import matches_filters
 from tortuga.typestore.base import TypeStore
 from .types import Node
-
+from tortuga.wsapi.syncWsApi import SyncWsApi
 
 logger = logging.getLogger(__name__)
 
@@ -170,3 +170,5 @@ class SqlalchemySessionNodeStore(TypeStore):
                 tags=node.tags,
                 previous_tags=node_old.tags
             )
+            kwargs = {'node' : { 'name' : node_name, 'tags' : tags, 'previous_tags' : previous_tags}}}
+            SyncWsApi().scheduleClusterUpdate(updateReason='Tag(s) updated', **kwargs)

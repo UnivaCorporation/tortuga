@@ -47,7 +47,7 @@ class SyncManager(TortugaObjectManager):
         self._cm = ConfigManager()
         self._logger = logging.getLogger(SYNC_NAMESPACE)
 
-    def __runClusterUpdate(self):
+    def __runClusterUpdate(self, **kwargs):
         """ Run cluster update. """
         self._logger.debug('Update timer running')
 
@@ -85,11 +85,24 @@ class SyncManager(TortugaObjectManager):
 
             self.__resetIsUpdateScheduled()
 
-            p = TortugaSubprocess(updateCmd)
+            if 'node' in kwargs:
+                node_update = kwargs['node']
+                env = {**os.environ,
+                       'FACTER_node_tags_update' : json.dumps(node_update)
+                      }
+                p = TortugaSubprocess(updateCmd, env=env)
+            elif 'softwareprofile' in kwargs:
+                sp_update = kwargs['softwareprofile']
+                env = {**os.environ,
+                       'FACTER_softwareprofile_tags_update' : json.dumps(sp_update)
+                      }
+                p = TortugaSubprocess(updateCmd, env=env)
+
+            else:
+                p = TortugaSubprocess(updateCmd)
 
             try:
                 p.run()
-
                 self._logger.debug('Cluster update successful')
             except CommandFailed:
                 if p.getExitStatus() == tortugaStatus.\
@@ -102,7 +115,7 @@ class SyncManager(TortugaObjectManager):
 
                     self.scheduleClusterUpdate(
                         updateReason='another update already running',
-                        delay=60)
+                        delay=60, **kwargs)
 
                     break
                 else:
@@ -127,7 +140,7 @@ class SyncManager(TortugaObjectManager):
         finally:
             SyncManager.__instanceLock.release()
 
-    def scheduleClusterUpdate(self, updateReason=None, delay=5):
+    def scheduleClusterUpdate(self, updateReason=None, delay=5. **kwargs):
         """ Schedule cluster update. """
         SyncManager.__instanceLock.acquire()
         try:
@@ -142,7 +155,7 @@ class SyncManager(TortugaObjectManager):
                     'Scheduling cluster update in %s seconds,'
                     ' reason: %s' % (delay, updateReason))
 
-                t = threading.Timer(delay, self.__runClusterUpdate)
+                t = threading.Timer(delay, self.__runClusterUpdate, **kwargs)
 
                 t.start()
             else:
