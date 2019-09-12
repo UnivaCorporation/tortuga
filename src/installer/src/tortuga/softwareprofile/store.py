@@ -167,3 +167,13 @@ class SqlalchemySessionSoftwareProfileStore(TypeStore):
                 tags=swp.tags,
                 previous_tags=swp_old.tags
             )
+            kwargs = {
+                'software_profile' :
+                 {
+                     'id' : str(swp.id)
+                     'tags' : tags,
+                     'previous_tags' : previous_tags
+                 }
+            }
+            logger.debug('Triggering cluster update with tags parameter: {}'.format(kwargs))
+            SyncWsApi().scheduleClusterUpdate(updateReason='Software profile tags updated', **kwargs)
