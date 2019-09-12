@@ -140,7 +140,7 @@ class SyncManager(TortugaObjectManager):
         finally:
             SyncManager.__instanceLock.release()
 
-    def scheduleClusterUpdate(self, updateReason=None, delay=5. **kwargs):
+    def scheduleClusterUpdate(self, updateReason=None, delay=5, **kwargs):
         """ Schedule cluster update. """
         SyncManager.__instanceLock.acquire()
         try:
