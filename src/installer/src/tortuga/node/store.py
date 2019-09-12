@@ -170,5 +170,6 @@ class SqlalchemySessionNodeStore(TypeStore):
                 tags=node.tags,
                 previous_tags=node_old.tags
             )
-            kwargs = {'node' : { 'name' : node_name, 'tags' : tags, 'previous_tags' : previous_tags}}}
+            kwargs = {'node' : { 'name' : node_name, 'tags' : tags, 'previous_tags' : previous_tags}}
+            logger.debug('Triggering cluster update with tags parameter: {}'.format(kwargs))
             SyncWsApi().scheduleClusterUpdate(updateReason='Tag(s) updated', **kwargs)
