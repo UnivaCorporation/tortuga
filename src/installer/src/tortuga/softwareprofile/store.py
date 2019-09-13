@@ -170,7 +170,7 @@ class SqlalchemySessionSoftwareProfileStore(TypeStore):
             kwargs = {
                 'software_profile' :
                  {
-                     'id' : str(swp.id)
+                     'id' : str(swp.id),
                      'tags' : tags,
                      'previous_tags' : previous_tags
                  }

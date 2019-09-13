@@ -173,7 +173,7 @@ class SqlalchemySessionNodeStore(TypeStore):
             kwargs = {
                 'node' :
                  {
-                     'id' : str(node.id)
+                     'id' : str(node.id),
                      'tags' : tags,
                      'previous_tags' : previous_tags
                  }
