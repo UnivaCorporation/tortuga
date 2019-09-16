@@ -21,7 +21,7 @@ from tortuga.exceptions.commandFailed import CommandFailed
 from sqlalchemy.orm import sessionmaker
 from tortuga.web_service.database import dbm
 from tortuga.softwareprofile.softwareProfileApi import SoftwareProfileApi
-from tortuga.node.nodeApi import NodeApi
+#from tortuga.node.nodeApi import NodeApi
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +30,7 @@ class SoftwareProfileManagedTags:
     managed_prefix_len = len(managed_prefix)
     Session = sessionmaker(bind=dbm.engine)
     sess = Session()
-    node_api = NodeApi()
+    swp_api = SoftwareProfileApi()
     env = {**os.environ,
         'PATH': '/opt/tortuga/bin:' + os.environ['PATH'],
         'TORTUGA_ROOT': '/opt/tortuga'}
@@ -59,7 +59,7 @@ class SoftwareProfileManagedTags:
         logger.warn('removed_tags={}'.format(removed_tags))
         logger.warn('modified_tags={}'.format(modified_tags))
 
-        software_profile = self.swp_api.getSoftwareProfileById(self.sess, update['softwareprofile_id'])
+        software_profile = self.swp_api.getSoftwareProfileById(self.sess, update['id'])
         software_profile_type = software_profile['type']
         software_profile_name = software_profile['name']
 

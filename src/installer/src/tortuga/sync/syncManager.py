@@ -47,7 +47,7 @@ class SyncManager(TortugaObjectManager):
         self._cm = ConfigManager()
         self._logger = logging.getLogger(SYNC_NAMESPACE)
 
-    def __runClusterUpdate(self, **kwargs):
+    def __runClusterUpdate(self, opts={}):
         """ Run cluster update. """
         self._logger.debug('Update timer running')
 
@@ -85,14 +85,14 @@ class SyncManager(TortugaObjectManager):
 
             self.__resetIsUpdateScheduled()
 
-            if 'node' in kwargs:
-                node_update = kwargs['node']
+            if 'node' in opts:
+                node_update = opts['node']
                 env = {**os.environ,
                        'FACTER_node_tags_update' : json.dumps(node_update)
                       }
                 p = TortugaSubprocess(updateCmd, env=env)
-            elif 'softwareprofile' in kwargs:
-                sp_update = kwargs['softwareprofile']
+            elif 'softwareprofile' in opts:
+                sp_update = opts['softwareprofile']
                 env = {**os.environ,
                        'FACTER_softwareprofile_tags_update' : json.dumps(sp_update)
                       }
@@ -115,7 +115,7 @@ class SyncManager(TortugaObjectManager):
 
                     self.scheduleClusterUpdate(
                         updateReason='another update already running',
-                        delay=60, **kwargs)
+                        delay=60, opts)
 
                     break
                 else:
@@ -140,7 +140,7 @@ class SyncManager(TortugaObjectManager):
         finally:
             SyncManager.__instanceLock.release()
 
-    def scheduleClusterUpdate(self, updateReason=None, delay=5, **kwargs):
+    def scheduleClusterUpdate(self, updateReason=None, delay=5, opts={}):
         """ Schedule cluster update. """
         SyncManager.__instanceLock.acquire()
         try:
@@ -155,7 +155,7 @@ class SyncManager(TortugaObjectManager):
                     'Scheduling cluster update in %s seconds,'
                     ' reason: %s' % (delay, updateReason))
 
-                t = threading.Timer(delay, self.__runClusterUpdate, **kwargs)
+                t = threading.Timer(delay, self.__runClusterUpdate, opts)
 
                 t.start()
             else:
