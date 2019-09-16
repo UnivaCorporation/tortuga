@@ -115,7 +115,7 @@ class SyncManager(TortugaObjectManager):
 
                     self.scheduleClusterUpdate(
                         updateReason='another update already running',
-                        delay=60, opts)
+                        delay=60, opts=opts)
 
                     break
                 else:
