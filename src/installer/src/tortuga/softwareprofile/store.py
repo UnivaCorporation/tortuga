@@ -174,4 +174,4 @@ class SqlalchemySessionSoftwareProfileStore(TypeStore):
                 'previous_tags' : swp_old.tags
             }
             logger.debug('Triggering cluster update with tags parameter: {}'.format(opts))
-            SyncWsApi().scheduleClusterUpdate(updateReason='Software profile tags updated', opts)
+            SyncWsApi().scheduleClusterUpdate(updateReason='Software profile tags updated', opts=opts)

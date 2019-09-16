@@ -176,4 +176,4 @@ class SqlalchemySessionNodeStore(TypeStore):
                 'previous_tags' : node_old.tags
             }
             logger.debug('Triggering cluster update with tags parameter: {}'.format(opts))
-            SyncWsApi().scheduleClusterUpdate(updateReason='Node tags updated', opts)
+            SyncWsApi().scheduleClusterUpdate(updateReason='Node tags updated', opts=opts)
