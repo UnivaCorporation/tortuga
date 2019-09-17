@@ -170,6 +170,7 @@ class SqlalchemySessionNodeStore(TypeStore):
                 tags=node.tags,
                 previous_tags=node_old.tags
             )
+            opts = {}
             opts['node'] = {
                 'id' : str(node.id),
                 'tags' : node.tags,

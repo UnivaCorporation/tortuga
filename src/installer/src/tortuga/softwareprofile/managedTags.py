@@ -79,7 +79,7 @@ class SoftwareProfileManagedTags:
                     '--software-profile {} '
                     '--cell-dir {} {} {} {} {}'.format(
                     cell_dir,
-                    script,
+                    self.script,
                     software_profile_type,
                     software_profile_name,
                     cell_dir,

@@ -90,6 +90,7 @@ class SyncManager(TortugaObjectManager):
                 env = {**os.environ,
                        'FACTER_node_tags_update' : json.dumps(node_update)
                       }
+                self._logger.debug('')
                 p = TortugaSubprocess(updateCmd, env=env)
             elif 'softwareprofile' in opts:
                 sp_update = opts['softwareprofile']
@@ -153,7 +154,7 @@ class SyncManager(TortugaObjectManager):
             if not self._isUpdateRunning:
                 self._logger.debug(
                     'Scheduling cluster update in %s seconds,'
-                    ' reason: %s' % (delay, updateReason))
+                    ' reason: %s, opts: %s' % (delay, updateReason, opts))
 
                 t = threading.Timer(delay, self.__runClusterUpdate, opts)
 
