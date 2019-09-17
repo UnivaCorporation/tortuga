@@ -172,7 +172,7 @@ class SqlalchemySessionSoftwareProfileStore(TypeStore):
             opts['software_profile'] = {
                 'id' : str(swp.id),
                 'name' : swp.name,
-                'tags' : tags,
+                'tags' : swp.tags,
                 'previous_tags' : swp_old.tags
             }
             logger.debug('Triggering cluster update with tags parameter: {}'.format(opts))
