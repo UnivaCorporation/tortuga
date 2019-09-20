@@ -18,18 +18,20 @@ import os
 import logging
 from tortuga.os_utility import tortugaSubprocess
 from tortuga.exceptions.commandFailed import CommandFailed
-from sqlalchemy.orm import sessionmaker
-from tortuga.web_service.database import dbm
-from tortuga.node.nodeApi import NodeApi
+#from sqlalchemy.orm import sessionmaker
+#from tortuga.web_service.database import dbm
+#from tortuga.node.nodeApi import NodeApi
+from tortuga.wsapi.nodeWsApi import NodeWsApi
 
 logger = logging.getLogger(__name__)
 
 class NodeManagedTags:
     managed_prefix = "managed:"
     managed_prefix_len = len(managed_prefix)
-    Session = sessionmaker(bind=dbm.engine)
-    sess = Session()
-    node_api = NodeApi()
+#    Session = sessionmaker(bind=dbm.engine)
+#    sess = Session()
+#    node_api = NodeApi()
+    node_api = NodeWsApi()
     env = {**os.environ,
         'PATH': '/opt/tortuga/bin:' + os.environ['PATH'],
         'TORTUGA_ROOT': '/opt/tortuga'}
@@ -59,7 +61,8 @@ class NodeManagedTags:
         logger.warn('removed_tags={}'.format(removed_tags))
         logger.warn('modified_tags={}'.format(modified_tags))
 
-        node = self.node_api.getNodeById(self.sess, update['id'])
+#        node = self.node_api.getNodeById(self.sess, update['id'])
+        node = self.node_api.getNodeById(update['id'])
         software_profile = node.getSoftwareProfile()
         logger.warn('node={}, software_profile={}'.format(node, software_profile))
         if software_profile['metadata'].get('uge'):
