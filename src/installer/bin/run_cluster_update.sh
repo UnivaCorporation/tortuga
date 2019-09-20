@@ -21,3 +21,11 @@
 /opt/puppetlabs/bin/puppet agent --onetime --no-daemonize
 
 /opt/puppetlabs/bin/mco puppet runonce --no-progress --quiet >/dev/null 2>&1 ||:
+
+if [ ! -z "$FACTER_node_tags_update" ]; then
+#  /opt/puppetlabs/bin/mco find -A shell | grep -v $(hostname)
+# result can be combined with multiple -I options and added to command below
+  export FACTER_node_tags_update; /opt/puppetlabs/bin/mco shell -A shell run "export FACTER_node_tags_update=\"$FACTER_node_tags_update\"; /opt/puppetlabs/bin/puppet agent -t"
+elif [ ! -z "$FACTER_softwareprofile_tags_update" ]; then
+  export FACTER_softwareprofile_tags_update; /opt/puppetlabs/bin/mco shell -A shell run "export FACTER_softwareprofile_tags_update=\"$FACTER_softwareprofile_tags_update\"; /opt/puppetlabs/bin/puppet agent -t"
+fi

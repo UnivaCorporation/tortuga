@@ -18,6 +18,7 @@ import logging
 import os.path
 import threading
 import time
+import json
 
 from tortuga.config.configManager import ConfigManager
 from tortuga.exceptions.commandFailed import CommandFailed
@@ -49,7 +50,7 @@ class SyncManager(TortugaObjectManager):
 
     def __runClusterUpdate(self, opts={}):
         """ Run cluster update. """
-        self._logger.debug('Update timer running')
+        self._logger.debug('Update timer running, opts={}'.format(opts))
 
         updateCmd = os.path.join(self._cm.getBinDir(),
                                  'run_cluster_update.sh')
@@ -90,15 +91,15 @@ class SyncManager(TortugaObjectManager):
                 env = {**os.environ,
                        'FACTER_node_tags_update' : json.dumps(node_update)
                       }
-                self._logger.debug('')
+                self._logger.debug('FACTER_node_tags_update={}'.format(env['FACTER_node_tags_update']))
                 p = TortugaSubprocess(updateCmd, env=env)
             elif 'softwareprofile' in opts:
                 sp_update = opts['softwareprofile']
                 env = {**os.environ,
                        'FACTER_softwareprofile_tags_update' : json.dumps(sp_update)
                       }
+                self._logger.debug('FACTER_softwareprofile_tags_update={}'.format(env['FACTER_softwareprofile_tags_update']))
                 p = TortugaSubprocess(updateCmd, env=env)
-
             else:
                 p = TortugaSubprocess(updateCmd)
 
@@ -156,7 +157,7 @@ class SyncManager(TortugaObjectManager):
                     'Scheduling cluster update in %s seconds,'
                     ' reason: %s, opts: %s' % (delay, updateReason, opts))
 
-                t = threading.Timer(delay, self.__runClusterUpdate, opts)
+                t = threading.Timer(delay, self.__runClusterUpdate, kwargs=dict(opts=opts))
 
                 t.start()
             else:
