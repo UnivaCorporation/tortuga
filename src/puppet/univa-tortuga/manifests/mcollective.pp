@@ -84,7 +84,6 @@ class tortuga::mcollective::package {
   exec { 'extract mcollective-shell-agent plugin':
     path    => ['/bin', '/usr/bin'],
     command => "tar --extract --gzip --strip-components 3 --file ${tarball_shell} --directory ${dstdir} mcollective-shell-agent-0.0.2/lib",
-    require => File[$dstdir],
     creates => '/opt/puppetlabs/mcollective/plugins/mcollective/agent/shell.rb',
     require => Exec['extract mcollective-puppet-agent plugin'],
   }
