@@ -28,7 +28,7 @@ class tortuga::mcollective::package {
     }
     $tmpdir_shell = "${tortuga::config::instroot}/var/tmp/mcollective-shell-agent"
     $tarball_shell = "${tmpdir_shell}/${filename_shell}"
-    $url_shell = "http://${::primary_installer_hostname}:${tortuga::config::int_web_port}/3rdparty/mcollective-puppet-agent/${filename_shell}"
+    $url_shell = "http://${::primary_installer_hostname}:${tortuga::config::int_web_port}/3rdparty/mcollective-shell-agent/${filename_shell}"
     file { $tmpdir_shell:
       ensure => directory,
     }
