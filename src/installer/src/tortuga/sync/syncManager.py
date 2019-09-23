@@ -106,6 +106,8 @@ class SyncManager(TortugaObjectManager):
             try:
                 p.run()
                 self._logger.debug('Cluster update successful')
+                self._logger.debug('stdout: {}'.format(p.getStdOut().decode().rstrip()))
+                self._logger.debug('stderr: {}'.format(p.getStdErr().decode().rstrip()))
             except CommandFailed:
                 if p.getExitStatus() == tortugaStatus.\
                         TORTUGA_ANOTHER_INSTANCE_OWNS_LOCK_ERROR:
