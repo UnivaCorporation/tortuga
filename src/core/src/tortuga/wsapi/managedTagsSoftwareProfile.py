@@ -20,7 +20,6 @@ from tortuga.os_utility import tortugaSubprocess
 from tortuga.exceptions.commandFailed import CommandFailed
 from sqlalchemy.orm import sessionmaker
 from tortuga.web_service.database import dbm
-#from tortuga.softwareprofile.softwareProfileApi import SoftwareProfileApi
 from tortuga.wsapi.softwareProfileWsApi import SoftwareProfileWsApi
 
 logger = logging.getLogger(__name__)
@@ -28,9 +27,6 @@ logger = logging.getLogger(__name__)
 class SoftwareProfileManagedTags:
     managed_prefix = "managed:"
     managed_prefix_len = len(managed_prefix)
-#    Session = sessionmaker(bind=dbm.engine)
-#    sess = Session()
-#    swp_api = SoftwareProfileApi()
     swp_api = SoftwareProfileWsApi()
     env = {**os.environ,
         'PATH': '/opt/tortuga/bin:' + os.environ['PATH'],
