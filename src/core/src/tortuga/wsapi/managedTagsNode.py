@@ -33,6 +33,15 @@ class NodeManagedTags:
     def __init__(self, script):
         self.script = script
 
+    def _is_type(self, swprofile, t):
+        for component in swprofile.components:
+            if component.name == t and component.kit.name == 'uge':
+                yes = True
+                break
+        else:
+            yes = False
+        return yes
+
     def update(self, update):
         previous_tags = update['previous_tags']
         logger.warn("previous_tags={}".format(previous_tags))
@@ -42,7 +51,7 @@ class NodeManagedTags:
         logger.warn("tags={}".format(tags))
 
         managed_tags = {i[self.managed_prefix_len:].replace(' ','_'):tags[i].replace(' ','_') for i in tags if i.startswith(self.managed_prefix)}
-        unmanaged_tags = ';'.join('{}:{}'.format(k.replace(' ','_'),v.replace(' ','_'))
+        unmanaged_tags = ';'.join('{}:{}'.format(k.replace(' ','_'),v.replace(' ','_') if v is not None else 'None')
                                 for k,v in sorted({i:tags[i] for i in tags if not i.startswith(self.managed_prefix)}.items()))
         logger.warn('unmanaged_tags={}'.format(unmanaged_tags))
 
@@ -59,6 +68,13 @@ class NodeManagedTags:
         software_profile = node.getSoftwareProfile()
         logger.warn('node={}, software_profile={}'.format(node, software_profile))
         if software_profile['metadata'].get('uge'):
+            if _is_type(software_profile, 'qmaster'):
+                host_type = 'qmaster'
+            elif _is_type(software_profile, 'execd'):
+                host_type = 'execd'
+            else:
+                logger.warn('Neither qmaster nor execd node')
+                return
             for cluster in software_profile['metadata']['uge']['clusters']:
                 cluster_name = cluster['name']
                 for setting in cluster['settings']:
@@ -75,7 +91,8 @@ class NodeManagedTags:
                     '{} {} {} {} {}'.format(
                     cell_dir,
                     self.script,
-                    software_profile['type'],
+#                    software_profile['type'],
+                    host_type,
                     cell_dir,
                     '--added-tags ' + ','.join('{}={}'.format(k, v) for k, v in
                                             added_tags.items()) if added_tags else '',

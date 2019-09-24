@@ -18,8 +18,6 @@ import os
 import logging
 from tortuga.os_utility import tortugaSubprocess
 from tortuga.exceptions.commandFailed import CommandFailed
-from sqlalchemy.orm import sessionmaker
-from tortuga.web_service.database import dbm
 from tortuga.wsapi.softwareProfileWsApi import SoftwareProfileWsApi
 
 logger = logging.getLogger(__name__)
@@ -35,6 +33,15 @@ class SoftwareProfileManagedTags:
     def __init__(self, script):
         self.script = script
 
+    def _is_type(self, swprofile, t):
+        for component in swprofile.components:
+            if component.name == t and component.kit.name == 'uge':
+                yes = True
+                break
+        else:
+            yes = False
+        return yes
+
     def update(self, update):
         previous_tags = update['previous_tags']
         logger.warn("previous_tags={}".format(previous_tags))
@@ -43,7 +50,7 @@ class SoftwareProfileManagedTags:
         tags = update['tags']
         logger.warn("tags={}".format(tags))
         managed_tags = {i[self.managed_prefix_len:].replace(' ','_'):tags[i].replace(' ','_') for i in tags if i.startswith(self.managed_prefix)}
-        unmanaged_tags = ';'.join('{}:{}'.format(k.replace(' ','_'),v.replace(' ','_'))
+        unmanaged_tags = ';'.join('{}:{}'.format(k.replace(' ','_'),v.replace(' ','_') if v is not None else 'None')
                                 for k,v in sorted({i:tags[i] for i in tags if not i.startswith(self.managed_prefix)}.items()))
         logger.warn('unmanaged_tags={}'.format(unmanaged_tags))
 
@@ -57,10 +64,18 @@ class SoftwareProfileManagedTags:
         logger.warn('modified_tags={}'.format(modified_tags))
 
         software_profile = self.swp_api.getSoftwareProfileById(self.sess, update['id'])
-        software_profile_type = software_profile['type']
+#        software_profile_type = software_profile['type']
         software_profile_name = software_profile['name']
 
         if software_profile['metadata'].get('uge'):
+            if _is_type(software_profile, 'qmaster'):
+                software_profile_type = 'qmaster'
+            elif _is_type(software_profile, 'execd'):
+                software_profile_type = 'execd'
+            else:
+                logger.warn('Neither qmaster nor execd type')
+                return
+
             for cluster in software_profile['metadata']['uge']['clusters']:
                 cluster_name = cluster['name']
                 for setting in cluster['settings']:
