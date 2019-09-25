@@ -68,9 +68,9 @@ class SoftwareProfileManagedTags:
         software_profile_name = software_profile['name']
 
         if software_profile['metadata'].get('uge'):
-            if _is_type(software_profile, 'qmaster'):
+            if self._is_type(software_profile, 'qmaster'):
                 software_profile_type = 'qmaster'
-            elif _is_type(software_profile, 'execd'):
+            elif self._is_type(software_profile, 'execd'):
                 software_profile_type = 'execd'
             else:
                 logger.warn('Neither qmaster nor execd type')

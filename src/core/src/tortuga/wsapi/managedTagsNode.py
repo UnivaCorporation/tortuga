@@ -68,9 +68,9 @@ class NodeManagedTags:
         software_profile = node.getSoftwareProfile()
         logger.warn('node={}, software_profile={}'.format(node, software_profile))
         if software_profile['metadata'].get('uge'):
-            if _is_type(software_profile, 'qmaster'):
+            if self._is_type(software_profile, 'qmaster'):
                 host_type = 'qmaster'
-            elif _is_type(software_profile, 'execd'):
+            elif self._is_type(software_profile, 'execd'):
                 host_type = 'execd'
             else:
                 logger.warn('Neither qmaster nor execd node')
