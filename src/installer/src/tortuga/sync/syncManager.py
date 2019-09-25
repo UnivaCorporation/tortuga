@@ -93,8 +93,8 @@ class SyncManager(TortugaObjectManager):
                       }
                 self._logger.debug('FACTER_node_tags_update={}'.format(env['FACTER_node_tags_update']))
                 p = TortugaSubprocess(updateCmd, env=env)
-            elif 'softwareprofile' in opts:
-                sp_update = opts['softwareprofile']
+            elif 'software_profile' in opts:
+                sp_update = opts['software_profile']
                 env = {**os.environ,
                        'FACTER_softwareprofile_tags_update' : json.dumps(sp_update)
                       }
