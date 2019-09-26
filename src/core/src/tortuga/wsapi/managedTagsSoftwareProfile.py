@@ -64,7 +64,7 @@ class SoftwareProfileManagedTags:
         logger.warn('removed_tags={}'.format(removed_tags))
         logger.warn('modified_tags={}'.format(modified_tags))
 
-        software_profile = self.swp_api.getSoftwareProfileById(self.sess, update['id'])
+        software_profile = self.swp_api.getSoftwareProfileById(int(update['id']))
 #        software_profile_type = software_profile['type']
         software_profile_name = software_profile['name']
 
@@ -88,7 +88,7 @@ class SoftwareProfileManagedTags:
 
                 cmd = ('. {}/common/settings.sh; '
                     '{} '
-                    '--software-profile-type {} '
+#                    '--software-profile-type {} '
                     '--software-profile {} '
                     '--cell-dir {} {} {} {} {}'.format(
                     cell_dir,

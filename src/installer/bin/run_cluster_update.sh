@@ -26,10 +26,10 @@ if [ ! -z "$FACTER_node_tags_update" ]; then
 #  /opt/puppetlabs/bin/mco find -A shell | grep -v $(hostname)
 # result can be combined with multiple -I options and added to command below
   echo "Node tags update: FACTER_node_tags_update=$FACTER_node_tags_update"
-  export FACTER_node_tags_update; /opt/puppetlabs/bin/mco shell -A shell run "export FACTER_node_tags_update=\"$FACTER_node_tags_update\"; /opt/puppetlabs/bin/puppet agent -t"
+  export FACTER_node_tags_update; /opt/puppetlabs/bin/mco shell -A shell run "export FACTER_node_tags_update='$FACTER_node_tags_update'; /opt/puppetlabs/bin/puppet agent -t"
 elif [ ! -z "$FACTER_softwareprofile_tags_update" ]; then
   echo "Software profile tags update: FACTER_softwareprofile_tags_update=$FACTER_softwareprofile_tags_update"
-  export FACTER_softwareprofile_tags_update; /opt/puppetlabs/bin/mco shell -A shell run "export FACTER_softwareprofile_tags_update=\"$FACTER_softwareprofile_tags_update\"; /opt/puppetlabs/bin/puppet agent -t"
+  export FACTER_softwareprofile_tags_update; /opt/puppetlabs/bin/mco shell -A shell run "export FACTER_softwareprofile_tags_update='$FACTER_softwareprofile_tags_update'; /opt/puppetlabs/bin/puppet agent -t"
 else
   echo "Normal puppet run"
   /opt/puppetlabs/bin/mco puppet runonce
