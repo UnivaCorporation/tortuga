@@ -33,16 +33,6 @@ class NodeManagedTags:
     def __init__(self, script):
         self.script = script
 
-# ???no components in software profile here
-#    def _is_type(self, swprofile, t):
-#        for component in swprofile.components:
-#            if component.name == t and component.kit.name == 'uge':
-#                yes = True
-#                break
-#        else:
-#            yes = False
-#        return yes
-
     def update(self, update):
         previous_tags = update['previous_tags']
         logger.warn("previous_tags={}".format(previous_tags))
@@ -69,13 +59,6 @@ class NodeManagedTags:
         software_profile = node.getSoftwareProfile()
         logger.warn('node={}, software_profile={}'.format(node, software_profile))
         if software_profile['metadata'].get('uge'):
-#            if self._is_type(software_profile, 'qmaster'):
-#                host_type = 'qmaster'
-#            elif self._is_type(software_profile, 'execd'):
-#                host_type = 'execd'
-#            else:
-#                logger.warn('Neither qmaster nor execd node')
-#                return
             for cluster in software_profile['metadata']['uge']['clusters']:
                 cluster_name = cluster['name']
                 for setting in cluster['settings']:
@@ -93,7 +76,6 @@ class NodeManagedTags:
                     cell_dir,
                     self.script,
                     software_profile['name'],
-#                    host_type,
                     cell_dir,
                     '--added-tags ' + ','.join('{}={}'.format(k, v) for k, v in
                                             added_tags.items()) if added_tags else '',

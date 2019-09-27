@@ -33,16 +33,6 @@ class SoftwareProfileManagedTags:
     def __init__(self, script):
         self.script = script
 
-# ???no components in software profile here
-#    def _is_type(self, swprofile, t):
-#        for component in swprofile.components:
-#            if component.name == t and component.kit.name == 'uge':
-#                yes = True
-#                break
-#        else:
-#            yes = False
-#        return yes
-
     def update(self, update):
         previous_tags = update['previous_tags']
         logger.warn("previous_tags={}".format(previous_tags))
@@ -65,18 +55,9 @@ class SoftwareProfileManagedTags:
         logger.warn('modified_tags={}'.format(modified_tags))
 
         software_profile = self.swp_api.getSoftwareProfileById(int(update['id']))
-#        software_profile_type = software_profile['type']
         software_profile_name = software_profile['name']
 
         if software_profile['metadata'].get('uge'):
-#            if self._is_type(software_profile, 'qmaster'):
-#                software_profile_type = 'qmaster'
-#            elif self._is_type(software_profile, 'execd'):
-#                software_profile_type = 'execd'
-#            else:
-#                logger.warn('Neither qmaster nor execd type')
-#                return
-
             for cluster in software_profile['metadata']['uge']['clusters']:
                 cluster_name = cluster['name']
                 for setting in cluster['settings']:
@@ -88,12 +69,10 @@ class SoftwareProfileManagedTags:
 
                 cmd = ('. {}/common/settings.sh; '
                     '{} '
-#                    '--software-profile-type {} '
                     '--software-profile {} '
                     '--cell-dir {} {} {} {} {}'.format(
                     cell_dir,
                     self.script,
-#                    software_profile_type,
                     software_profile_name,
                     cell_dir,
                     '--added-tags ' + ','.join('{}={}'.format(k, v) for k, v in
