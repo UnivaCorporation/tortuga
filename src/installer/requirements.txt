@@ -1,5 +1,5 @@
 CherryPy==18.0.1
-Jinja2==2.10
+Jinja2==2.10.1
 pyyaml
 Routes==2.4.1
 SQLAlchemy==1.2.14
